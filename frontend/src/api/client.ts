@@ -65,6 +65,8 @@ async function send<T>(path: string, options: RequestOptions): Promise<T> {
   const headers = new Headers()
   const init: RequestInit = { method: options.method ?? 'GET', headers }
 
+  headers.set('Accept-Language', 'pt-BR')
+
   if (auth) {
     const token = getAccessToken()
     if (token) {

@@ -69,6 +69,24 @@ describe('request', () => {
     expect(data).toEqual({ revenue: '1500.50' })
   })
 
+  it('asks the API to answer in Brazilian Portuguese', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({}))
+
+    await request('/dashboard/summary/')
+
+    const init = fetchMock.mock.calls[0][1] as RequestInit
+    expect(new Headers(init.headers).get('Accept-Language')).toBe('pt-BR')
+  })
+
+  it('asks for Brazilian Portuguese on public requests too', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({}))
+
+    await request('/auth/register/', { method: 'POST', body: {}, auth: false })
+
+    const init = fetchMock.mock.calls[0][1] as RequestInit
+    expect(new Headers(init.headers).get('Accept-Language')).toBe('pt-BR')
+  })
+
   it('sends an object body as JSON', async () => {
     fetchMock.mockResolvedValue(jsonResponse({ id: 1 }, 201))
 
