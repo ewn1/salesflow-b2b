@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { login, type AuthError } from '../auth/authSlice'
 import { useAppDispatch } from '../hooks'
-import styles from './LoginPage.module.css'
+import styles from './AuthPage.module.css'
 
 function loginErrorMessage(error: AuthError | undefined) {
   if (error?.status === 401) {
