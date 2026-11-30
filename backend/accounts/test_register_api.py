@@ -14,8 +14,8 @@ def valid_payload(**overrides):
     return payload
 
 
-def register(payload):
-    return APIClient().post(URL, payload, format="json")
+def register(payload, **extra):
+    return APIClient().post(URL, payload, format="json", **extra)
 
 
 @pytest.mark.django_db
@@ -93,3 +93,38 @@ def test_registered_user_can_log_in():
 
     assert response.status_code == 200
     assert "access" in response.data
+
+
+PORTUGUESE = {"HTTP_ACCEPT_LANGUAGE": "pt-br"}
+
+
+def messages(response, field):
+    return " ".join(str(message) for message in response.data[field])
+
+
+@pytest.mark.django_db
+def test_register_errors_are_in_english_by_default():
+    response = register(valid_payload(password="abc"))
+
+    assert response.status_code == 400
+    assert "too short" in messages(response, "password")
+
+
+@pytest.mark.django_db
+def test_register_password_errors_follow_accept_language():
+    response = register(valid_payload(password="abc"), **PORTUGUESE)
+
+    assert response.status_code == 400
+    assert "muito curta" in messages(response, "password")
+
+
+@pytest.mark.django_db
+def test_register_duplicate_username_error_follows_accept_language():
+    User.objects.create_user(
+        username="alice", email="other@example.com", password=PASSWORD
+    )
+
+    response = register(valid_payload(), **PORTUGUESE)
+
+    assert response.status_code == 400
+    assert "já existe" in messages(response, "username")
