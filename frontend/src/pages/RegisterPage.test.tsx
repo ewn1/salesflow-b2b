@@ -1,10 +1,25 @@
 import { screen } from '@testing-library/react'
+import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { setupFetchMock } from '../test/http'
+import { jsonResponse, setupFetchMock } from '../test/http'
 import { renderApp } from '../test/renderApp'
 
+const PASSWORD = 'S3cure-pass-phrase!'
+const alice = { id: 1, username: 'alice', email: 'alice@example.com' }
+
+async function fillAndSubmit(user: UserEvent) {
+  await user.type(screen.getByLabelText('Usuário'), 'alice')
+  await user.type(screen.getByLabelText('E-mail'), 'alice@example.com')
+  await user.type(screen.getByLabelText('Senha'), PASSWORD)
+  await user.click(screen.getByRole('button', { name: 'Criar conta' }))
+}
+
+function sentBody(call: unknown[]): unknown {
+  return JSON.parse(String((call[1] as RequestInit).body))
+}
+
 describe('RegisterPage', () => {
-  setupFetchMock()
+  const fetchMock = setupFetchMock()
 
   it('renders the registration form', () => {
     renderApp('/register')
@@ -26,5 +41,35 @@ describe('RegisterPage', () => {
     expect(
       screen.getByRole('link', { name: 'Já tenho conta' }),
     ).toHaveAttribute('href', '/login')
+  })
+
+  it('creates the account, signs in and reaches the dashboard', async () => {
+    const user = userEvent.setup()
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(alice, 201))
+      .mockResolvedValueOnce(
+        jsonResponse({ access: 'access-1', refresh: 'refresh-1' }),
+      )
+      .mockResolvedValueOnce(jsonResponse(alice))
+    renderApp('/register')
+
+    await fillAndSubmit(user)
+
+    expect(
+      await screen.findByRole('heading', { name: 'Painel' }),
+    ).toBeInTheDocument()
+
+    const [registerCall, loginCall] = fetchMock.mock.calls
+    expect(String(registerCall[0])).toMatch(/\/auth\/register\/$/)
+    expect(sentBody(registerCall)).toEqual({
+      username: 'alice',
+      email: 'alice@example.com',
+      password: PASSWORD,
+    })
+    expect(String(loginCall[0])).toMatch(/\/auth\/token\/$/)
+    expect(sentBody(loginCall)).toEqual({
+      username: 'alice',
+      password: PASSWORD,
+    })
   })
 })
