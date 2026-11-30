@@ -128,3 +128,15 @@ def test_register_duplicate_username_error_follows_accept_language():
 
     assert response.status_code == 400
     assert "já existe" in messages(response, "username")
+
+
+@pytest.mark.django_db
+def test_register_duplicate_email_error_follows_accept_language():
+    User.objects.create_user(
+        username="bob", email="ALICE@example.com", password=PASSWORD
+    )
+
+    response = register(valid_payload(), **PORTUGUESE)
+
+    assert response.status_code == 400
+    assert "único" in messages(response, "email")
