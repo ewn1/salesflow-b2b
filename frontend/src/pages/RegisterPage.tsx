@@ -9,6 +9,8 @@ type FieldName = 'username' | 'email' | 'password'
 type FieldErrors = Partial<Record<FieldName, string>>
 
 const FIELDS: FieldName[] = ['username', 'email', 'password']
+const ACCOUNT_CREATED_BUT_NOT_SIGNED_IN =
+  'Sua conta foi criada, mas não foi possível entrar agora. Tente entrar pela página de login.'
 
 // A rejected form comes back as { field: ["message", ...] }. Only the fields
 // we show are read, and each field's messages become one sentence.
@@ -70,6 +72,8 @@ export default function RegisterPage() {
       const signedIn = await dispatch(login({ username, password }))
       if (login.fulfilled.match(signedIn)) {
         navigate('/')
+      } else {
+        setErrorMessage(ACCOUNT_CREATED_BUT_NOT_SIGNED_IN)
       }
     } finally {
       setSubmitting(false)

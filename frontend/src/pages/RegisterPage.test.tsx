@@ -182,4 +182,21 @@ describe('RegisterPage', () => {
       await screen.findByRole('button', { name: 'Criar conta' }),
     ).toBeEnabled()
   })
+  it('explains that the account exists when signing in after it fails', async () => {
+    const user = userEvent.setup()
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(alice, 201))
+      .mockResolvedValueOnce(jsonResponse({ detail: 'Server error.' }, 500))
+    renderApp('/register')
+
+    await fillAndSubmit(user)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Sua conta foi criada, mas não foi possível entrar agora. Tente entrar pela página de login.',
+    )
+    expect(
+      screen.getByRole('heading', { name: 'Criar conta' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Criar conta' })).toBeEnabled()
+  })
 })
