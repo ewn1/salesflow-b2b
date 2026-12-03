@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { login, register, type AuthError } from '../auth/authSlice'
 import TextField from '../components/TextField'
@@ -34,6 +34,15 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // After a rejected submit, send the focus to the first invalid field so
+  // keyboard and screen reader users land on the problem.
+  useEffect(() => {
+    formRef.current
+      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+      ?.focus()
+  }, [fieldErrors])
 
   async function submit() {
     setFieldErrors({})
@@ -52,6 +61,7 @@ export default function RegisterPage() {
     <section className={`glass ${styles.card}`}>
       <h2>Criar conta</h2>
       <form
+        ref={formRef}
         className={styles.form}
         onSubmit={(event) => {
           event.preventDefault()

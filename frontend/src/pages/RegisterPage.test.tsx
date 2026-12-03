@@ -110,4 +110,23 @@ describe('RegisterPage', () => {
       screen.getByRole('heading', { name: 'Criar conta' }),
     ).toBeInTheDocument()
   })
+
+  it('moves the focus to the first field with an error', async () => {
+    const user = userEvent.setup()
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        {
+          password: ['Esta senha é muito curta.'],
+          email: ['Informe um endereço de e-mail válido.'],
+        },
+        400,
+      ),
+    )
+    renderApp('/register')
+
+    await fillAndSubmit(user)
+
+    await screen.findByText('Informe um endereço de e-mail válido.')
+    expect(screen.getByLabelText('E-mail')).toHaveFocus()
+  })
 })
