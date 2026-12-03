@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { jsonResponse, setupFetchMock } from '../test/http'
@@ -158,5 +158,28 @@ describe('RegisterPage', () => {
     await fillAndSubmit(user)
 
     expect(await screen.findByRole('alert')).toHaveTextContent(message)
+  })
+
+  it('disables the button and shows progress while the account is created', async () => {
+    const user = userEvent.setup()
+    let release: (response: Response) => void = () => undefined
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        release = resolve
+      }),
+    )
+    renderApp('/register')
+
+    await fillAndSubmit(user)
+
+    expect(screen.getByRole('button', { name: 'Criando...' })).toBeDisabled()
+
+    await act(async () => {
+      release(jsonResponse({ username: ['Nome já usado.'] }, 400))
+    })
+
+    expect(
+      await screen.findByRole('button', { name: 'Criar conta' }),
+    ).toBeEnabled()
   })
 })

@@ -43,6 +43,7 @@ export default function RegisterPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const formRef = useRef<HTMLFormElement>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
 
   // After a rejected submit, send the focus to the first invalid field so
   // keyboard and screen reader users land on the problem.
@@ -55,18 +56,23 @@ export default function RegisterPage() {
   async function submit() {
     setErrorMessage(null)
     setFieldErrors({})
-    const created = await dispatch(register({ username, email, password }))
-    if (!register.fulfilled.match(created)) {
-      const errors = readFieldErrors(created.payload)
-      setFieldErrors(errors)
-      if (Object.keys(errors).length === 0) {
-        setErrorMessage(registerErrorMessage(created.payload))
+    setSubmitting(true)
+    try {
+      const created = await dispatch(register({ username, email, password }))
+      if (!register.fulfilled.match(created)) {
+        const errors = readFieldErrors(created.payload)
+        setFieldErrors(errors)
+        if (Object.keys(errors).length === 0) {
+          setErrorMessage(registerErrorMessage(created.payload))
+        }
+        return
       }
-      return
-    }
-    const signedIn = await dispatch(login({ username, password }))
-    if (login.fulfilled.match(signedIn)) {
-      navigate('/')
+      const signedIn = await dispatch(login({ username, password }))
+      if (login.fulfilled.match(signedIn)) {
+        navigate('/')
+      }
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -113,8 +119,8 @@ export default function RegisterPage() {
           error={fieldErrors.password}
           onChange={setPassword}
         />
-        <button type="submit" className="btn btn-primary">
-          Criar conta
+        <button type="submit" className="btn btn-primary" disabled={submitting}>
+          {submitting ? 'Criando...' : 'Criar conta'}
         </button>
       </form>
       <p className={styles.alternative}>
