@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { login, type AuthError } from '../auth/authSlice'
 import { useAppDispatch } from '../hooks'
 import styles from './AuthPage.module.css'
@@ -77,6 +77,9 @@ function LoginPage() {
           {submitting ? 'Entrando...' : 'Entrar'}
         </button>
       </form>
+      <p className={styles.alternative}>
+        <Link to="/register">Criar conta</Link>
+      </p>
     </section>
   )
 }

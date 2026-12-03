@@ -92,4 +92,15 @@ describe('LoginPage', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Entrar' })).toBeEnabled()
   })
+
+  it('leads to the registration page', async () => {
+    const user = userEvent.setup()
+    renderApp('/login')
+
+    await user.click(screen.getByRole('link', { name: 'Criar conta' }))
+
+    expect(
+      await screen.findByRole('heading', { name: 'Criar conta' }),
+    ).toBeInTheDocument()
+  })
 })
