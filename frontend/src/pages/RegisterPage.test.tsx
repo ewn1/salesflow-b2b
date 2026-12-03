@@ -72,4 +72,42 @@ describe('RegisterPage', () => {
       password: PASSWORD,
     })
   })
+
+  it('shows each API error next to its field, in Portuguese', async () => {
+    const user = userEvent.setup()
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        {
+          username: ['Um usuário com este nome de usuário já existe.'],
+          password: ['Esta senha é muito curta.', 'Esta senha é muito comum.'],
+        },
+        400,
+      ),
+    )
+    renderApp('/register')
+
+    await fillAndSubmit(user)
+
+    expect(
+      await screen.findByText('Um usuário com este nome de usuário já existe.'),
+    ).toBeInTheDocument()
+
+    const username = screen.getByLabelText('Usuário')
+    expect(username).toHaveAttribute('aria-invalid', 'true')
+    expect(username).toHaveAccessibleDescription(
+      'Um usuário com este nome de usuário já existe.',
+    )
+
+    const password = screen.getByLabelText('Senha')
+    expect(password).toHaveAttribute('aria-invalid', 'true')
+    expect(password).toHaveAccessibleDescription(
+      'Esta senha é muito curta. Esta senha é muito comum.',
+    )
+
+    expect(screen.getByLabelText('E-mail')).not.toHaveAttribute('aria-invalid')
+    expect(fetchMock).toHaveBeenCalledOnce()
+    expect(
+      screen.getByRole('heading', { name: 'Criar conta' }),
+    ).toBeInTheDocument()
+  })
 })
