@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RegisterPage from './pages/RegisterPage'
 import { PublicOnly, RequireAuth } from './auth/guards'
+import UploadPage from './pages/UploadPage'
 
 export const routes: RouteObject[] = [
   {
@@ -13,7 +14,10 @@ export const routes: RouteObject[] = [
     children: [
       {
         element: <RequireAuth />,
-        children: [{ index: true, element: <DashboardPage /> }],
+        children: [
+          { index: true, element: <DashboardPage /> },
+          { path: 'upload', element: <UploadPage /> },
+        ],
       },
       {
         element: <PublicOnly />,
