@@ -109,6 +109,7 @@ describe('RegisterPage', () => {
     expect(
       screen.getByRole('heading', { name: 'Criar conta' }),
     ).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
   it('moves the focus to the first field with an error', async () => {
@@ -128,5 +129,34 @@ describe('RegisterPage', () => {
 
     await screen.findByText('Informe um endereço de e-mail válido.')
     expect(screen.getByLabelText('E-mail')).toHaveFocus()
+  })
+
+  it.each([
+    [
+      'the server cannot be reached',
+      () => fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch')),
+      'Não foi possível conectar ao servidor. Tente novamente.',
+    ],
+    [
+      'the server fails',
+      () => fetchMock.mockResolvedValueOnce(jsonResponse({}, 500)),
+      'Não foi possível criar a conta agora. Tente novamente em instantes.',
+    ],
+    [
+      'the API refuses without pointing at a field',
+      () =>
+        fetchMock.mockResolvedValueOnce(
+          jsonResponse({ detail: 'Bad request.' }, 400),
+        ),
+      'Não foi possível criar a conta agora. Tente novamente em instantes.',
+    ],
+  ])('shows an alert when %s', async (_situation, arrange, message) => {
+    const user = userEvent.setup()
+    arrange()
+    renderApp('/register')
+
+    await fillAndSubmit(user)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(message)
   })
 })

@@ -27,6 +27,13 @@ function readFieldErrors(error: AuthError | undefined): FieldErrors {
   return errors
 }
 
+function registerErrorMessage(error: AuthError | undefined): string {
+  if (error?.status === null) {
+    return 'Não foi possível conectar ao servidor. Tente novamente.'
+  }
+  return 'Não foi possível criar a conta agora. Tente novamente em instantes.'
+}
+
 export default function RegisterPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
@@ -35,6 +42,7 @@ export default function RegisterPage() {
   const [password, setPassword] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const formRef = useRef<HTMLFormElement>(null)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   // After a rejected submit, send the focus to the first invalid field so
   // keyboard and screen reader users land on the problem.
@@ -45,10 +53,15 @@ export default function RegisterPage() {
   }, [fieldErrors])
 
   async function submit() {
+    setErrorMessage(null)
     setFieldErrors({})
     const created = await dispatch(register({ username, email, password }))
     if (!register.fulfilled.match(created)) {
-      setFieldErrors(readFieldErrors(created.payload))
+      const errors = readFieldErrors(created.payload)
+      setFieldErrors(errors)
+      if (Object.keys(errors).length === 0) {
+        setErrorMessage(registerErrorMessage(created.payload))
+      }
       return
     }
     const signedIn = await dispatch(login({ username, password }))
@@ -68,6 +81,11 @@ export default function RegisterPage() {
           void submit()
         }}
       >
+        {errorMessage && (
+          <p role="alert" className="field-error">
+            {errorMessage}
+          </p>
+        )}
         <TextField
           id="username"
           label="Usuário"
