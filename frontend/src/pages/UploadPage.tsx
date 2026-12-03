@@ -38,7 +38,7 @@ export default function UploadPage() {
             name="file"
             type="file"
             accept=".csv"
-            className="input"
+            className={`input ${styles.file}`}
             onChange={(event) => setFile(event.target.files?.[0] ?? null)}
           />
         </div>
