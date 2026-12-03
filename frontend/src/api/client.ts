@@ -74,7 +74,11 @@ async function send<T>(path: string, options: RequestOptions): Promise<T> {
     }
   }
 
-  if (options.body !== undefined) {
+  if (options.body instanceof FormData) {
+    // Files travel as multipart/form-data. The browser builds the header
+    // itself, including the boundary that separates the fields.
+    init.body = options.body
+  } else if (options.body !== undefined) {
     headers.set('Content-Type', 'application/json')
     init.body = JSON.stringify(options.body)
   }

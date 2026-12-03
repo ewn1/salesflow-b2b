@@ -100,6 +100,18 @@ describe('request', () => {
     )
   })
 
+  it('sends a FormData body as is and leaves the Content-Type to the browser', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({}, 202))
+    const body = new FormData()
+    body.append('file', new File(['a,b'], 'sales.csv', { type: 'text/csv' }))
+
+    await request('/upload-csv/', { method: 'POST', body })
+
+    const init = fetchMock.mock.calls[0][1] as RequestInit
+    expect(init.body).toBe(body)
+    expect(new Headers(init.headers).has('Content-Type')).toBe(false)
+  })
+
   it('returns undefined when the API answers 204 No Content', async () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 204 }))
 
