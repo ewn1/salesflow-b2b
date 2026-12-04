@@ -3,7 +3,7 @@ import styles from './MainNav.module.css'
 
 export default function MainNav() {
   return (
-    <nav aria-label="Principal" className={styles.nav}>
+    <nav aria-label="Principal">
       <ul className={styles.list}>
         <li>
           <NavLink to="/" end className={`btn btn-primary ${styles.link}`}>
