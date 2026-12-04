@@ -14,8 +14,30 @@
   text-decoration: none;
 }
 
+/* The global a:hover paints links pink, which is unreadable on the purple
+   fill (about 2.5:1). Keep the text colour on hover. */
+.link:hover {
+  color: var(--on-accent);
+}
+
 .link[aria-current='page'] {
   border-color: var(--highlight);
   text-decoration: underline;
   text-underline-offset: 0.25rem;
+}
+
+/* Small screens: the nav takes its own row and both links share it equally. */
+@media (max-width: 40rem) {
+  .nav {
+    flex: 1 1 100%;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .link {
+    width: 100%;
+  }
 }

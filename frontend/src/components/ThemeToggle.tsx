@@ -11,7 +11,7 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button type="button" className="btn" onClick={toggle}>
+    <button type="button" className="btn btn-secondary" onClick={toggle}>
       {theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
     </button>
   )

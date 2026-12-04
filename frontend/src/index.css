@@ -33,6 +33,10 @@
   --danger: #ff7b8f;
   --success: #50fa7b;
   --warning: #f1fa8c;
+
+  --highlight: #ff79c6;
+  --on-highlight: #07060c;
+  --highlight-glow: rgb(255 121 198 / 0.4);
 }
 
 :root[data-theme='light'] {
@@ -59,6 +63,10 @@
   --danger: #b3261e;
   --success: #1a7f37;
   --warning: #8a5a00;
+
+  --highlight: #b0307f;
+  --on-highlight: #ffffff;
+  --highlight-glow: rgb(176 48 127 / 0.3);
 }
 
 *,
@@ -192,6 +200,11 @@ a:hover {
 .btn-primary {
   color: var(--on-accent);
   background: var(--accent-fill);
+}
+
+.btn-secondary {
+  color: var(--on-highlight);
+  background: var(--highlight);
 }
 
 .field {

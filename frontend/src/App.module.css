@@ -42,5 +42,6 @@
   .actions {
     grid-auto-flow: row;
     grid-auto-columns: auto;
+    margin-top: 0.5rem;
   }
 }

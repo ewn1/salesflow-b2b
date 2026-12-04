@@ -19,7 +19,7 @@ function App() {
           {status === 'authenticated' && (
             <button
               type="button"
-              className="btn"
+              className="btn btn-secondary"
               onClick={() => dispatch(logout())}
             >
               Sair
