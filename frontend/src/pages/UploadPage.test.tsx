@@ -1,49 +1,141 @@
-import { screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { jsonResponse, setupFetchMock } from '../test/http'
 import { renderSignedIn } from '../test/renderSignedIn'
 
-const UPLOAD_ID = '5b6c0e0e-62a1-4d57-9d7b-0d7b2f6c1a11'
+vi.mock('../uploads/pollInterval', () => ({ POLL_INTERVAL_MS: 10 }))
+
+const UPLOAD_ID = '6f1c1c1e-0000-4000-8000-000000000001'
+
+function statusPayload(overrides: Record<string, unknown> = {}) {
+  return {
+    id: UPLOAD_ID,
+    file: 'vendas.csv',
+    status: 'PENDING',
+    task_id: null,
+    total_records: 0,
+    processed_records: 0,
+    error_log: '',
+    created_at: '2026-12-04T10:00:00Z',
+    ...overrides,
+  }
+}
 
 describe('UploadPage', () => {
   const fetchMock = setupFetchMock()
 
-  it('renders the upload form for a signed-in user', async () => {
+  // Signs in, opens /upload, queues the server answers and sends a file.
+  // `statuses` are the successive answers of the status endpoint; the last
+  // one repeats forever (a fresh Response each time, bodies are single-use).
+  async function startUpload(...statuses: Record<string, unknown>[]) {
+    await renderSignedIn('/upload', fetchMock)
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        { message: 'ok', upload_id: UPLOAD_ID, status: 'PENDING' },
+        202,
+      ),
+    )
+    statuses.slice(0, -1).forEach((body) => {
+      fetchMock.mockResolvedValueOnce(jsonResponse(body))
+    })
+    const last = statuses[statuses.length - 1]
+    fetchMock.mockImplementation(() => Promise.resolve(jsonResponse(last)))
+
+    const user = userEvent.setup()
+    const file = new File(['a,b\n1,2'], 'vendas.csv', { type: 'text/csv' })
+    await user.upload(screen.getByLabelText('Arquivo CSV'), file)
+    await user.click(screen.getByRole('button', { name: 'Enviar' }))
+    return file
+  }
+
+  it('renders the upload form', async () => {
     await renderSignedIn('/upload', fetchMock)
 
     expect(
-      await screen.findByRole('heading', { name: 'Enviar vendas' }),
+      screen.getByRole('heading', { name: 'Enviar vendas' }),
     ).toBeInTheDocument()
     expect(screen.getByLabelText('Arquivo CSV')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Enviar' })).toBeInTheDocument()
   })
 
-  it('sends the chosen file and confirms it was received', async () => {
-    const user = userEvent.setup()
-    await renderSignedIn('/upload', fetchMock)
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse(
-        {
-          message: 'File received. Processing started.',
-          upload_id: UPLOAD_ID,
-          status: 'PENDING',
-        },
-        202,
-      ),
-    )
-    const file = new File(['a,b'], 'vendas.csv', { type: 'text/csv' })
-
-    await user.upload(await screen.findByLabelText('Arquivo CSV'), file)
-    await user.click(screen.getByRole('button', { name: 'Enviar' }))
+  it('sends the chosen file as the "file" field of a multipart body', async () => {
+    const file = await startUpload(statusPayload({ status: 'COMPLETED' }))
 
     await waitFor(() =>
       expect(screen.getByRole('status')).toHaveTextContent('Arquivo recebido'),
     )
+    const [url, init] = fetchMock.mock.calls[1]
+    expect(String(url)).toContain('/upload-csv/')
+    expect(init.method).toBe('POST')
+    expect(init.body).toBeInstanceOf(FormData)
+    expect((init.body as FormData).get('file')).toBe(file)
+  })
 
-    const uploadCall = fetchMock.mock.calls[1]
-    expect(String(uploadCall[0])).toMatch(/\/upload-csv\/$/)
-    const body = (uploadCall[1] as RequestInit).body as FormData
-    expect((body.get('file') as File).name).toBe('vendas.csv')
+  it('shows that the file is queued while the status is PENDING', async () => {
+    await startUpload(statusPayload({ status: 'PENDING' }))
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Na fila para processamento.',
+      ),
+    )
+  })
+
+  it('shows a progress bar while the status is PROCESSING', async () => {
+    await startUpload(
+      statusPayload({
+        status: 'PROCESSING',
+        total_records: 200,
+        processed_records: 50,
+      }),
+    )
+
+    const bar = await screen.findByRole('progressbar', {
+      name: 'Progresso da importação',
+    })
+    expect(bar).toHaveAttribute('value', '50')
+    expect(bar).toHaveAttribute('max', '200')
+    expect(screen.getByRole('status')).toHaveTextContent('50 de 200 registros')
+  })
+
+  it('announces completion and stops polling', async () => {
+    await startUpload(
+      statusPayload({ status: 'PROCESSING', total_records: 2 }),
+      statusPayload({
+        status: 'COMPLETED',
+        total_records: 2,
+        processed_records: 2,
+      }),
+    )
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Importação concluída.',
+      ),
+    )
+    expect(String(fetchMock.mock.calls[2][0])).toContain(
+      `/upload-csv/${UPLOAD_ID}/status/`,
+    )
+
+    const callsAtEnd = fetchMock.mock.calls.length
+    await act(() => new Promise((resolve) => setTimeout(resolve, 80)))
+    expect(fetchMock.mock.calls.length).toBe(callsAtEnd)
+  })
+
+  it('announces failure and stops polling', async () => {
+    await startUpload(
+      statusPayload({ status: 'FAILED', error_log: 'Missing columns' }),
+    )
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'A importação falhou.',
+      ),
+    )
+
+    const callsAtEnd = fetchMock.mock.calls.length
+    await act(() => new Promise((resolve) => setTimeout(resolve, 80)))
+    expect(fetchMock.mock.calls.length).toBe(callsAtEnd)
   })
 })

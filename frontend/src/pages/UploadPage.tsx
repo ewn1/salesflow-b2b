@@ -1,17 +1,46 @@
 import { useState } from 'react'
 import { request } from '../api/client'
+import { useUploadStatus } from '../uploads/useUploadStatus'
+import type { UploadStatus } from '../uploads/useUploadStatus'
 import styles from './UploadPage.module.css'
 
 type UploadReceipt = { upload_id: string; status: string }
 
+function ImportProgress({ upload }: { upload: UploadStatus }) {
+  switch (upload.status) {
+    case 'COMPLETED':
+      return <p>Importação concluída.</p>
+    case 'FAILED':
+      return <p>A importação falhou.</p>
+    case 'PROCESSING': {
+      const known = upload.total_records > 0
+      return (
+        <>
+          <progress
+            aria-label="Progresso da importação"
+            value={known ? upload.processed_records : undefined}
+            max={known ? upload.total_records : undefined}
+          />
+          {known && (
+            <p>
+              {upload.processed_records} de {upload.total_records} registros
+            </p>
+          )}
+        </>
+      )
+    }
+    default:
+      return <p>Na fila para processamento.</p>
+  }
+}
+
 export default function UploadPage() {
   const [file, setFile] = useState<File | null>(null)
   const [uploadId, setUploadId] = useState<string | null>(null)
+  const upload = useUploadStatus(uploadId)
 
   async function submit() {
-    if (!file) {
-      return
-    }
+    if (!file) return
     const body = new FormData()
     body.append('file', file)
     const receipt = await request<UploadReceipt>('/upload-csv/', {
@@ -47,7 +76,12 @@ export default function UploadPage() {
         </button>
       </form>
       <div role="status">
-        {uploadId && <p>Arquivo recebido. O processamento começou.</p>}
+        {uploadId && (
+          <>
+            <p>Arquivo recebido.</p>
+            {upload && <ImportProgress upload={upload} />}
+          </>
+        )}
       </div>
     </section>
   )
