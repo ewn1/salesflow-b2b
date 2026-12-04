@@ -138,4 +138,74 @@ describe('UploadPage', () => {
     await act(() => new Promise((resolve) => setTimeout(resolve, 80)))
     expect(fetchMock.mock.calls.length).toBe(callsAtEnd)
   })
+
+  it('summarizes a clean import without technical details', async () => {
+    await startUpload(
+      statusPayload({
+        status: 'COMPLETED',
+        total_records: 200,
+        processed_records: 200,
+      }),
+    )
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        '200 de 200 registros processados.',
+      ),
+    )
+    expect(screen.queryByText('Detalhes técnicos')).not.toBeInTheDocument()
+  })
+
+  it('reports row errors and keeps the log under technical details', async () => {
+    await startUpload(
+      statusPayload({
+        status: 'COMPLETED',
+        total_records: 10,
+        processed_records: 10,
+        error_log: 'Line 2: invalid value\nLine 5: missing date',
+      }),
+    )
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        '2 linhas com erro.',
+      ),
+    )
+    const details = screen.getByText('Detalhes técnicos').closest('details')
+    expect(details).toHaveTextContent('Line 2: invalid value')
+    expect(details).toHaveTextContent('Line 5: missing date')
+  })
+
+  it('uses the singular when only one row has an error', async () => {
+    await startUpload(
+      statusPayload({
+        status: 'COMPLETED',
+        total_records: 10,
+        processed_records: 10,
+        error_log: 'Line 3: invalid value',
+      }),
+    )
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent('1 linha com erro.'),
+    )
+  })
+
+  it('shows the technical details when the import fails', async () => {
+    await startUpload(
+      statusPayload({
+        status: 'FAILED',
+        error_log: 'Missing columns: data_pedido',
+      }),
+    )
+
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'A importação falhou.',
+      ),
+    )
+    expect(
+      screen.getByText('Detalhes técnicos').closest('details'),
+    ).toHaveTextContent('Missing columns: data_pedido')
+  })
 })

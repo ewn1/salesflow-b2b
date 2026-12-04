@@ -6,12 +6,52 @@ import styles from './UploadPage.module.css'
 
 type UploadReceipt = { upload_id: string; status: string }
 
+function errorLines(log: string) {
+  return log.split('\n').filter((line) => line.trim() !== '')
+}
+
+function TechnicalDetails({ log }: { log: string }) {
+  return (
+    <details>
+      <summary className={styles.summary}>Detalhes técnicos</summary>
+      <pre className={styles.log}>{log}</pre>
+    </details>
+  )
+}
+
 function ImportProgress({ upload }: { upload: UploadStatus }) {
   switch (upload.status) {
-    case 'COMPLETED':
-      return <p>Importação concluída.</p>
+    case 'COMPLETED': {
+      const errors = errorLines(upload.error_log).length
+      return (
+        <>
+          <p>Importação concluída.</p>
+          {upload.total_records > 0 && (
+            <p>
+              {upload.processed_records} de {upload.total_records} registros
+              processados.
+            </p>
+          )}
+          {errors > 0 && (
+            <>
+              <p>
+                {errors} {errors === 1 ? 'linha' : 'linhas'} com erro.
+              </p>
+              <TechnicalDetails log={upload.error_log} />
+            </>
+          )}
+        </>
+      )
+    }
     case 'FAILED':
-      return <p>A importação falhou.</p>
+      return (
+        <>
+          <p>A importação falhou.</p>
+          {upload.error_log.trim() !== '' && (
+            <TechnicalDetails log={upload.error_log} />
+          )}
+        </>
+      )
     case 'PROCESSING': {
       const known = upload.total_records > 0
       return (
