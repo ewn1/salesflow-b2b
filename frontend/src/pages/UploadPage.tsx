@@ -12,7 +12,7 @@ function errorLines(log: string) {
 
 function TechnicalDetails({ log }: { log: string }) {
   return (
-    <details>
+    <details className={styles.details}>
       <summary className={styles.summary}>Detalhes técnicos</summary>
       <pre className={styles.log}>{log}</pre>
     </details>

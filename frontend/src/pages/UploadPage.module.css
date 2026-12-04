@@ -31,10 +31,41 @@
 }
 
 .summary {
-  min-height: 2.75rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  list-style: none;
   cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::before {
+  content: '▸';
+  content: '▸' / '';
+  transition: transform 0.15s;
+}
+
+.summary:hover {
+  border-color: var(--highlight);
+}
+
+.details[open] .summary::before {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary::before {
+    transition: none;
+  }
 }
 
 .log {
