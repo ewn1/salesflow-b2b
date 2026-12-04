@@ -49,6 +49,42 @@ describe('UploadPage', () => {
     return file
   }
 
+  const MAX_BYTES = 5 * 1024 * 1024
+
+  function fileOf(name: string, bytes = 8) {
+    return new File([new Uint8Array(bytes)], name, { type: 'text/csv' })
+  }
+
+  // applyAccept: false lets tests choose files the real picker could also
+  // hand over (the user can switch the dialog to "All files").
+  async function openPage() {
+    await renderSignedIn('/upload', fetchMock)
+    return userEvent.setup({ applyAccept: false })
+  }
+
+  function acceptUpload() {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        { message: 'ok', upload_id: UPLOAD_ID, status: 'PENDING' },
+        202,
+      ),
+    )
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(jsonResponse(statusPayload({ status: 'COMPLETED' }))),
+    )
+  }
+
+  async function send(user: ReturnType<typeof userEvent.setup>, file?: File) {
+    if (file) await user.upload(screen.getByLabelText('Arquivo CSV'), file)
+    await user.click(screen.getByRole('button', { name: 'Enviar' }))
+  }
+
+  const uploadCalls = () =>
+    fetchMock.mock.calls.filter(
+      ([url, init]) =>
+        String(url).endsWith('/upload-csv/') && init?.method === 'POST',
+    ).length
+
   it('renders the upload form', async () => {
     await renderSignedIn('/upload', fetchMock)
 
@@ -207,5 +243,127 @@ describe('UploadPage', () => {
     expect(
       screen.getByText('Detalhes técnicos').closest('details'),
     ).toHaveTextContent('Missing columns: data_pedido')
+  })
+
+  it('asks for a file when none was chosen and does not call the server', async () => {
+    const user = await openPage()
+
+    await send(user)
+
+    const input = screen.getByLabelText('Arquivo CSV')
+    expect(input).toBeInvalid()
+    expect(input).toHaveAccessibleDescription(
+      'Escolha um arquivo CSV antes de enviar.',
+    )
+    expect(input).toHaveFocus()
+    expect(uploadCalls()).toBe(0)
+  })
+
+  it('rejects a file that is not a .csv without calling the server', async () => {
+    const user = await openPage()
+
+    await send(user, fileOf('vendas.txt'))
+
+    expect(screen.getByLabelText('Arquivo CSV')).toHaveAccessibleDescription(
+      'O arquivo precisa ser um CSV (.csv).',
+    )
+    expect(uploadCalls()).toBe(0)
+  })
+
+  it('accepts the .csv extension in any letter case', async () => {
+    const user = await openPage()
+    acceptUpload()
+
+    await send(user, fileOf('VENDAS.CSV'))
+
+    await waitFor(() => expect(uploadCalls()).toBe(1))
+    expect(screen.getByLabelText('Arquivo CSV')).toBeValid()
+  })
+
+  it('rejects a file above 5 MB without calling the server', async () => {
+    const user = await openPage()
+
+    await send(user, fileOf('grande.csv', MAX_BYTES + 1))
+
+    expect(screen.getByLabelText('Arquivo CSV')).toHaveAccessibleDescription(
+      'O arquivo deve ter no máximo 5 MB.',
+    )
+    expect(uploadCalls()).toBe(0)
+  })
+
+  it('accepts a file of exactly 5 MB', async () => {
+    const user = await openPage()
+    acceptUpload()
+
+    await send(user, fileOf('limite.csv', MAX_BYTES))
+
+    await waitFor(() => expect(uploadCalls()).toBe(1))
+    expect(screen.getByLabelText('Arquivo CSV')).toBeValid()
+  })
+
+  it('shows its own message when the server refuses the file', async () => {
+    const user = await openPage()
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse(
+        { file: ['Invalid extension. Upload only .csv files.'] },
+        400,
+      ),
+    )
+
+    await send(user, fileOf('vendas.csv'))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'O servidor recusou o arquivo. Confira se ele é um CSV de até 5 MB.',
+    )
+  })
+
+  it('tells the user when the server cannot be reached', async () => {
+    const user = await openPage()
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+
+    await send(user, fileOf('vendas.csv'))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Não foi possível conectar ao servidor. Tente novamente.',
+    )
+  })
+
+  it('shows a generic message for an unexpected server error', async () => {
+    const user = await openPage()
+    fetchMock.mockResolvedValueOnce(jsonResponse({ detail: 'boom' }, 500))
+
+    await send(user, fileOf('vendas.csv'))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Não foi possível enviar o arquivo agora. Tente novamente em instantes.',
+    )
+  })
+
+  it('disables the button while the file is being sent', async () => {
+    const user = await openPage()
+    let release!: (response: Response) => void
+    fetchMock.mockImplementationOnce(
+      () => new Promise<Response>((resolve) => (release = resolve)),
+    )
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(jsonResponse(statusPayload({ status: 'COMPLETED' }))),
+    )
+
+    await send(user, fileOf('vendas.csv'))
+
+    expect(
+      await screen.findByRole('button', { name: 'Enviando...' }),
+    ).toBeDisabled()
+
+    await act(async () =>
+      release(
+        jsonResponse(
+          { message: 'ok', upload_id: UPLOAD_ID, status: 'PENDING' },
+          202,
+        ),
+      ),
+    )
+
+    expect(await screen.findByRole('button', { name: 'Enviar' })).toBeEnabled()
   })
 })
