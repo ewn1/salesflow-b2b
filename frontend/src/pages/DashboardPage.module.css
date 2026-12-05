@@ -50,3 +50,19 @@
   border: 1px solid var(--danger);
   border-radius: 0.75rem;
 }
+
+/* While a new period loads, the figures on screen are the previous ones:
+   dim them instead of blanking the view. */
+.summary {
+  transition: opacity 0.2s;
+}
+
+.stale {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary {
+    transition: none;
+  }
+}

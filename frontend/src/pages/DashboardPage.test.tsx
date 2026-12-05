@@ -1,6 +1,6 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { jsonResponse, setupFetchMock } from '../test/http'
 import { renderSignedIn } from '../test/renderSignedIn'
 
@@ -69,5 +69,105 @@ describe('DashboardPage', () => {
 
     expect(await screen.findByText('Receita')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  describe('period filter', () => {
+    // The presets are computed from today, so freeze the clock (Date only).
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(new Date(2026, 11, 4, 12, 0))
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    const dashboardUrls = () =>
+      fetchMock.mock.calls
+        .map(([url]) => String(url))
+        .filter((url) => url.includes('/dashboard/'))
+
+    it('offers the period filter', async () => {
+      answer()
+      await renderSignedIn('/', fetchMock)
+      await screen.findByText('Receita')
+
+      expect(screen.getByRole('group', { name: 'Período' })).toBeInTheDocument()
+    })
+
+    it('keeps the filter available when loading fails', async () => {
+      answer(() => Promise.resolve(jsonResponse({ detail: 'boom' }, 500)))
+      await renderSignedIn('/', fetchMock)
+      await screen.findByRole('alert')
+
+      expect(screen.getByRole('group', { name: 'Período' })).toBeInTheDocument()
+    })
+
+    it('starts without any period limits', async () => {
+      answer()
+      await renderSignedIn('/', fetchMock)
+      await screen.findByText('Receita')
+
+      const urls = dashboardUrls()
+      expect(urls.length).toBeGreaterThan(0)
+      expect(urls.some((url) => url.includes('order_date'))).toBe(false)
+    })
+
+    it('asks every endpoint for the chosen period', async () => {
+      const user = userEvent.setup()
+      answer()
+      await renderSignedIn('/', fetchMock)
+      await screen.findByText('Receita')
+
+      await user.click(screen.getByRole('button', { name: 'Últimos 30 dias' }))
+
+      await waitFor(() => {
+        const asked = dashboardUrls().filter((url) =>
+          url.includes('order_date_after=2026-11-05'),
+        )
+        for (const endpoint of [
+          '/dashboard/summary/',
+          '/dashboard/sales-by-month/',
+          '/dashboard/sales-by-category/',
+          '/dashboard/top-clients/',
+        ]) {
+          expect(asked.some((url) => url.includes(endpoint))).toBe(true)
+        }
+        for (const url of asked) {
+          expect(url).toContain('order_date_before=2026-12-04')
+        }
+      })
+    })
+
+    it('keeps the previous figures, marked as busy, while a new period loads', async () => {
+      const user = userEvent.setup()
+      answer()
+      await renderSignedIn('/', fetchMock)
+      await screen.findByText('Receita')
+
+      // From now on the summary answers only when we say so.
+      let release!: (response: Response) => void
+      const pending = new Promise<Response>((resolve) => {
+        release = resolve
+      })
+      answer(() => pending)
+
+      await user.click(screen.getByRole('button', { name: 'Últimos 90 dias' }))
+
+      const summary = screen.getByRole('region', { name: 'Resumo do período' })
+      expect(summary).toHaveAttribute('aria-busy', 'true')
+      expect(card('Receita')).toHaveTextContent('R$ 2.500,50')
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Atualizando dados do painel…',
+      )
+
+      release(jsonResponse({ ...SUMMARY, revenue: '9000.00' }))
+
+      await waitFor(() => {
+        expect(card('Receita')).toHaveTextContent('R$ 9.000,00')
+      })
+      expect(summary).toHaveAttribute('aria-busy', 'false')
+      expect(screen.getByRole('status')).not.toHaveTextContent('Atualizando')
+    })
   })
 })

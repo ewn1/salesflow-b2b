@@ -1,11 +1,17 @@
-import type { Summary } from '../dashboard/api'
+import { useState } from 'react'
+import type { Period, Summary } from '../dashboard/api'
 import { formatCurrency, formatInteger } from '../dashboard/format'
+import PeriodFilter from '../dashboard/PeriodFilter'
 import { useDashboard } from '../dashboard/useDashboard'
 import styles from './DashboardPage.module.css'
 
-function SummaryCards({ summary }: { summary: Summary }) {
+function SummaryCards({ summary, busy }: { summary: Summary; busy: boolean }) {
   return (
-    <section aria-label="Resumo do período">
+    <section
+      aria-label="Resumo do período"
+      aria-busy={busy}
+      className={`${styles.summary} ${busy ? styles.stale : ''}`}
+    >
       <dl className={styles.cards}>
         <div className={`glass ${styles.card} ${styles.hero}`}>
           <dt>Receita</dt>
@@ -29,11 +35,14 @@ function SummaryCards({ summary }: { summary: Summary }) {
 }
 
 export default function DashboardPage() {
-  const { data, loading, error, reload } = useDashboard({})
+  const [period, setPeriod] = useState<Period>({})
+  const { data, loading, error, reload } = useDashboard(period)
 
   return (
     <div className={styles.page}>
       <h2>Painel</h2>
+
+      <PeriodFilter onChange={setPeriod} />
 
       {error && (
         <div role="alert" className={styles.error}>
@@ -45,10 +54,16 @@ export default function DashboardPage() {
       )}
 
       <div role="status">
-        {!data && loading && <p>Carregando dados do painel…</p>}
+        {loading && (
+          <p>
+            {data
+              ? 'Atualizando dados do painel…'
+              : 'Carregando dados do painel…'}
+          </p>
+        )}
       </div>
 
-      {data && <SummaryCards summary={data.summary} />}
+      {data && <SummaryCards summary={data.summary} busy={loading} />}
     </div>
   )
 }
