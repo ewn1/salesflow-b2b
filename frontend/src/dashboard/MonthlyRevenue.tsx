@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import type { MonthlySales } from './api'
 import { formatCurrency, formatInteger, formatMonthLong } from './format'
 import MonthlyColumns from './MonthlyColumns'
-import styles from './MonthlyRevenue.module.css'
+import styles from './ChartPanel.module.css'
 
 type Props = {
   // Every month of the period, already filled with zeros where there were no sales.
