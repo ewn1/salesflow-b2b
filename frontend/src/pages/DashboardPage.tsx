@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import type {
   CategorySales,
   Period,
@@ -65,6 +66,10 @@ export default function DashboardPage() {
   const [period, setPeriod] = useState<Period>({})
   const { data, loading, error, reload } = useDashboard(period)
 
+  // No orders at all, or none in the chosen period.
+  const isEmpty = data?.summary.ordersCount === 0
+  const hasPeriod = Object.values(period).some(Boolean)
+
   return (
     <div className={styles.page}>
       <h2>Painel</h2>
@@ -90,24 +95,45 @@ export default function DashboardPage() {
         )}
       </div>
 
-      {data && <SummaryCards summary={data.summary} busy={loading} />}
-      {data && <MonthlyRevenue months={data.months} busy={loading} />}
-
-      {data && (
-        <div className={styles.rankings}>
-          <RankedRevenue
-            title="Receita por categoria"
-            labelHeader="Categoria"
-            items={categoryItems(data.categories)}
-            busy={loading}
-          />
-          <RankedRevenue
-            title="Melhores clientes"
-            labelHeader="Cliente"
-            items={clientItems(data.clients)}
-            busy={loading}
-          />
+      {data && isEmpty && (
+        <div className={`glass ${styles.empty}`}>
+          {hasPeriod ? (
+            <>
+              <p>Nenhuma venda neste período.</p>
+              <p className={styles.hint}>
+                Escolha outro período para ver os números.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>Ainda não há vendas no painel.</p>
+              <Link to="/upload" className="btn btn-primary">
+                Enviar um CSV
+              </Link>
+            </>
+          )}
         </div>
+      )}
+
+      {data && !isEmpty && (
+        <>
+          <SummaryCards summary={data.summary} busy={loading} />
+          <MonthlyRevenue months={data.months} busy={loading} />
+          <div className={styles.rankings}>
+            <RankedRevenue
+              title="Receita por categoria"
+              labelHeader="Categoria"
+              items={categoryItems(data.categories)}
+              busy={loading}
+            />
+            <RankedRevenue
+              title="Melhores clientes"
+              labelHeader="Cliente"
+              items={clientItems(data.clients)}
+              busy={loading}
+            />
+          </div>
+        </>
       )}
     </div>
   )

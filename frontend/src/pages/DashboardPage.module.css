@@ -78,3 +78,25 @@
 .rankings:empty {
   display: none;
 }
+
+/* Nothing to chart: one calm message instead of zeroed cards. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.empty .hint {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}

@@ -64,6 +64,46 @@ describe('DashboardPage', () => {
     expect(card('Clientes ativos')).toHaveTextContent('4')
   })
 
+  const EMPTY_SUMMARY = {
+    revenue: '0',
+    orders_count: 0,
+    average_ticket: '0',
+    active_clients: 0,
+  }
+
+  it('invites the user to upload a CSV when there are no sales at all', async () => {
+    answer(() => Promise.resolve(jsonResponse(EMPTY_SUMMARY)))
+    await renderSignedIn('/', fetchMock)
+
+    expect(
+      await screen.findByText('Ainda não há vendas no painel.'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Enviar um CSV' })).toHaveAttribute(
+      'href',
+      '/upload',
+    )
+    // No zeroed cards, and the period filter stays so the user is not stuck.
+    expect(screen.queryByText('Ticket médio')).not.toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Período' })).toBeInTheDocument()
+  })
+
+  it('says the period has no sales when a filter is applied', async () => {
+    const user = userEvent.setup()
+    answer(() => Promise.resolve(jsonResponse(EMPTY_SUMMARY)))
+    await renderSignedIn('/', fetchMock)
+    await screen.findByText('Ainda não há vendas no painel.')
+
+    await user.click(screen.getByRole('button', { name: 'Últimos 30 dias' }))
+
+    expect(
+      await screen.findByText('Nenhuma venda neste período.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'Enviar um CSV' }),
+    ).not.toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Período' })).toBeInTheDocument()
+  })
+
   it('shows a loading message and no figures while loading', async () => {
     fetchMock.mockImplementation(() => new Promise(() => {}))
     await renderSignedIn('/', fetchMock)
