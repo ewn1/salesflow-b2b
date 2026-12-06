@@ -102,4 +102,47 @@ describe('fetchDashboard', () => {
 
     await expect(fetchDashboard({})).rejects.toBeInstanceOf(ApiError)
   })
+
+  it('fills the months without orders with zeros', async () => {
+    answerWith({
+      '/dashboard/sales-by-month/': jsonResponse([
+        { month: '2026-01', revenue: '100.00', orders_count: 1 },
+        { month: '2026-04', revenue: '400.00', orders_count: 4 },
+      ]),
+    })
+
+    const { months } = await fetchDashboard({})
+
+    expect(months).toEqual([
+      { month: '2026-01', revenue: 100, ordersCount: 1 },
+      { month: '2026-02', revenue: 0, ordersCount: 0 },
+      { month: '2026-03', revenue: 0, ordersCount: 0 },
+      { month: '2026-04', revenue: 400, ordersCount: 4 },
+    ])
+  })
+
+  it('covers the whole period, not only the months with orders', async () => {
+    answerWith({
+      '/dashboard/sales-by-month/': jsonResponse([
+        { month: '2026-03', revenue: '300.00', orders_count: 3 },
+      ]),
+    })
+
+    const { months } = await fetchDashboard({
+      from: '2026-01-01',
+      to: '2026-04-30',
+    })
+
+    expect(months.map((row) => row.month)).toEqual([
+      '2026-01',
+      '2026-02',
+      '2026-03',
+      '2026-04',
+    ])
+    expect(months[2]).toEqual({
+      month: '2026-03',
+      revenue: 300,
+      ordersCount: 3,
+    })
+  })
 })

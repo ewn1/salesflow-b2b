@@ -1,4 +1,5 @@
 import { request } from '../api/client'
+import { fillMonths } from './months'
 
 // A period is optional on both ends: no limits means "all time".
 export type Period = { from?: string; to?: string }
@@ -88,11 +89,14 @@ export async function fetchDashboard(period: Period): Promise<Dashboard> {
       averageTicket: Number(summary.average_ticket),
       activeClients: summary.active_clients,
     },
-    months: months.map((row) => ({
-      month: row.month,
-      revenue: Number(row.revenue),
-      ordersCount: row.orders_count,
-    })),
+    months: fillMonths(
+      months.map((row) => ({
+        month: row.month,
+        revenue: Number(row.revenue),
+        ordersCount: row.orders_count,
+      })),
+      period,
+    ),
     categories: categories.map((row) => ({
       category: row.category,
       revenue: Number(row.revenue),
