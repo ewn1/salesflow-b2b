@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Period, Summary } from '../dashboard/api'
 import { formatCurrency, formatInteger } from '../dashboard/format'
+import MonthlyRevenue from '../dashboard/MonthlyRevenue'
 import PeriodFilter from '../dashboard/PeriodFilter'
 import { useDashboard } from '../dashboard/useDashboard'
 import styles from './DashboardPage.module.css'
@@ -64,6 +65,7 @@ export default function DashboardPage() {
       </div>
 
       {data && <SummaryCards summary={data.summary} busy={loading} />}
+      {data && <MonthlyRevenue months={data.months} busy={loading} />}
     </div>
   )
 }

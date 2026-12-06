@@ -58,3 +58,18 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.panel {
+  transition: opacity 0.2s;
+}
+
+/* The figures on screen are the previous ones while a new period loads. */
+.stale {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+}

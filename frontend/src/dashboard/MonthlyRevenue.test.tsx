@@ -1,8 +1,15 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { MonthlySales } from './api'
 import MonthlyRevenue from './MonthlyRevenue'
+
+// The columns are drawn by Recharts, which needs real layout measures that
+// jsdom does not have. The drawing is checked in the browser; here a stub
+// only tells us whether the component decided to show the chart.
+vi.mock('./MonthlyColumns', () => ({
+  default: () => 'columns-stub',
+}))
 
 const month = (
   key: string,
@@ -86,6 +93,27 @@ describe('MonthlyRevenue', () => {
     expect(
       screen.getByRole('button', { name: 'Ver como tabela' }),
     ).toBeInTheDocument()
+  })
+
+  it('draws the chart in the chart view and not in the table view', async () => {
+    const user = userEvent.setup()
+    render(<MonthlyRevenue months={MONTHS} />)
+
+    expect(screen.getByText('columns-stub')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Ver como tabela' }))
+
+    expect(screen.queryByText('columns-stub')).not.toBeInTheDocument()
+  })
+
+  it('marks itself as busy while new data loads', () => {
+    const { rerender } = render(<MonthlyRevenue months={MONTHS} />)
+    const section = screen.getByRole('region', { name: 'Receita por mês' })
+    expect(section).toHaveAttribute('aria-busy', 'false')
+
+    rerender(<MonthlyRevenue months={MONTHS} busy />)
+
+    expect(section).toHaveAttribute('aria-busy', 'true')
   })
 
   it('says so when no month has any sales', () => {

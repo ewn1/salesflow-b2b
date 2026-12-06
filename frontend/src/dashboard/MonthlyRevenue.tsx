@@ -1,11 +1,14 @@
 import { useId, useState } from 'react'
 import type { MonthlySales } from './api'
 import { formatCurrency, formatInteger, formatMonthLong } from './format'
+import MonthlyColumns from './MonthlyColumns'
 import styles from './MonthlyRevenue.module.css'
 
 type Props = {
   // Every month of the period, already filled with zeros where there were no sales.
   months: MonthlySales[]
+  // True while a new period loads and these figures are still the old ones.
+  busy?: boolean
 }
 
 // On a tie the earliest month wins: ">" never replaces an equal value.
@@ -13,7 +16,7 @@ function bestMonth(months: MonthlySales[]): MonthlySales {
   return months.reduce((best, row) => (row.revenue > best.revenue ? row : best))
 }
 
-export default function MonthlyRevenue({ months }: Props) {
+export default function MonthlyRevenue({ months, busy = false }: Props) {
   const [asTable, setAsTable] = useState(false)
   const titleId = useId()
 
@@ -27,7 +30,11 @@ export default function MonthlyRevenue({ months }: Props) {
       : 'Nenhuma venda nos meses do período.'
 
   return (
-    <section aria-labelledby={titleId} className={`glass ${styles.panel}`}>
+    <section
+      aria-labelledby={titleId}
+      aria-busy={busy}
+      className={`glass ${styles.panel} ${busy ? styles.stale : ''}`}
+    >
       <div className={styles.header}>
         <h3 id={titleId}>Receita por mês</h3>
         <button
@@ -40,6 +47,8 @@ export default function MonthlyRevenue({ months }: Props) {
       </div>
 
       <p className={styles.summary}>{summary}</p>
+
+      {!asTable && <MonthlyColumns months={months} />}
 
       {asTable && (
         <div className={styles.tableWrap}>

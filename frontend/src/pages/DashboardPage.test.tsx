@@ -4,6 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { jsonResponse, setupFetchMock } from '../test/http'
 import { renderSignedIn } from '../test/renderSignedIn'
 
+vi.mock('../dashboard/MonthlyColumns', () => ({
+  default: () => 'columns-stub',
+}))
+
 const SUMMARY = {
   revenue: '2500.50',
   orders_count: 12,
@@ -14,15 +18,17 @@ const SUMMARY = {
 describe('DashboardPage', () => {
   const fetchMock = setupFetchMock()
 
-  // Answers the dashboard endpoints by URL. Set it BEFORE renderSignedIn:
-  // the one-off answer for /auth/me/ queued there takes priority over it.
   function answer(
     summary: () => Promise<Response> = () =>
       Promise.resolve(jsonResponse(SUMMARY)),
+    months: unknown[] = [],
   ) {
     fetchMock.mockImplementation((url: string | URL) => {
       const target = String(url)
       if (target.includes('/dashboard/summary/')) return summary()
+      if (target.includes('/dashboard/sales-by-month/')) {
+        return Promise.resolve(jsonResponse(months))
+      }
       if (target.includes('/dashboard/')) {
         return Promise.resolve(jsonResponse([]))
       }
@@ -69,6 +75,28 @@ describe('DashboardPage', () => {
 
     expect(await screen.findByText('Receita')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('shows the monthly revenue under the figures', async () => {
+    answer(undefined, [
+      { month: '2026-03', revenue: '1500.50', orders_count: 7 },
+    ])
+    await renderSignedIn('/', fetchMock)
+
+    expect(
+      await screen.findByRole('heading', { name: 'Receita por mês' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/Melhor mês: março de 2026/)).toBeInTheDocument()
+  })
+
+  it('leaves the monthly revenue out when there are no months', async () => {
+    answer()
+    await renderSignedIn('/', fetchMock)
+    await screen.findByText('Receita')
+
+    expect(
+      screen.queryByRole('heading', { name: 'Receita por mês' }),
+    ).not.toBeInTheDocument()
   })
 
   describe('period filter', () => {
