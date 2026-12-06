@@ -1,8 +1,15 @@
 import { useState } from 'react'
-import type { Period, Summary } from '../dashboard/api'
+import type {
+  CategorySales,
+  Period,
+  Summary,
+  TopClient,
+} from '../dashboard/api'
 import { formatCurrency, formatInteger } from '../dashboard/format'
 import MonthlyRevenue from '../dashboard/MonthlyRevenue'
 import PeriodFilter from '../dashboard/PeriodFilter'
+import RankedRevenue from '../dashboard/RankedRevenue'
+import type { RankedItem } from '../dashboard/RankedRevenue'
 import { useDashboard } from '../dashboard/useDashboard'
 import styles from './DashboardPage.module.css'
 
@@ -33,6 +40,25 @@ function SummaryCards({ summary, busy }: { summary: Summary; busy: boolean }) {
       </dl>
     </section>
   )
+}
+
+// What the API calls a category or a client, in the shape the ranking shows.
+function categoryItems(categories: CategorySales[]): RankedItem[] {
+  return categories.map((row) => ({
+    key: row.category,
+    label: row.category,
+    revenue: row.revenue,
+    ordersCount: row.ordersCount,
+  }))
+}
+
+function clientItems(clients: TopClient[]): RankedItem[] {
+  return clients.map((row) => ({
+    key: String(row.clientId),
+    label: row.name,
+    revenue: row.revenue,
+    ordersCount: row.ordersCount,
+  }))
 }
 
 export default function DashboardPage() {
@@ -66,6 +92,23 @@ export default function DashboardPage() {
 
       {data && <SummaryCards summary={data.summary} busy={loading} />}
       {data && <MonthlyRevenue months={data.months} busy={loading} />}
+
+      {data && (
+        <div className={styles.rankings}>
+          <RankedRevenue
+            title="Receita por categoria"
+            labelHeader="Categoria"
+            items={categoryItems(data.categories)}
+            busy={loading}
+          />
+          <RankedRevenue
+            title="Melhores clientes"
+            labelHeader="Cliente"
+            items={clientItems(data.clients)}
+            busy={loading}
+          />
+        </div>
+      )}
     </div>
   )
 }

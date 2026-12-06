@@ -8,6 +8,10 @@ vi.mock('../dashboard/MonthlyColumns', () => ({
   default: () => 'columns-stub',
 }))
 
+vi.mock('../dashboard/RankedBars', () => ({
+  default: () => 'bars-stub',
+}))
+
 const SUMMARY = {
   revenue: '2500.50',
   orders_count: 12,
@@ -18,10 +22,16 @@ const SUMMARY = {
 describe('DashboardPage', () => {
   const fetchMock = setupFetchMock()
 
+  type Extra = {
+    months?: unknown[]
+    categories?: unknown[]
+    clients?: unknown[]
+  }
+
   function answer(
     summary: () => Promise<Response> = () =>
       Promise.resolve(jsonResponse(SUMMARY)),
-    months: unknown[] = [],
+    { months = [], categories = [], clients = [] }: Extra = {},
   ) {
     fetchMock.mockImplementation((url: string | URL) => {
       const target = String(url)
@@ -29,8 +39,11 @@ describe('DashboardPage', () => {
       if (target.includes('/dashboard/sales-by-month/')) {
         return Promise.resolve(jsonResponse(months))
       }
-      if (target.includes('/dashboard/')) {
-        return Promise.resolve(jsonResponse([]))
+      if (target.includes('/dashboard/sales-by-category/')) {
+        return Promise.resolve(jsonResponse(categories))
+      }
+      if (target.includes('/dashboard/top-clients/')) {
+        return Promise.resolve(jsonResponse(clients))
       }
       return Promise.resolve(jsonResponse({}))
     })
@@ -78,9 +91,9 @@ describe('DashboardPage', () => {
   })
 
   it('shows the monthly revenue under the figures', async () => {
-    answer(undefined, [
-      { month: '2026-03', revenue: '1500.50', orders_count: 7 },
-    ])
+    answer(undefined, {
+      months: [{ month: '2026-03', revenue: '1500.50', orders_count: 7 }],
+    })
     await renderSignedIn('/', fetchMock)
 
     expect(
@@ -96,6 +109,50 @@ describe('DashboardPage', () => {
 
     expect(
       screen.queryByRole('heading', { name: 'Receita por mês' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows the sales by category and the best clients', async () => {
+    answer(undefined, {
+      categories: [
+        { category: 'Hardware', revenue: '700.50', orders_count: 6 },
+        { category: 'Consultoria', revenue: '1800.00', orders_count: 6 },
+      ],
+      clients: [
+        {
+          client_id: 9,
+          name: 'Acme Ltda',
+          revenue: '1200.00',
+          orders_count: 3,
+        },
+      ],
+    })
+    await renderSignedIn('/', fetchMock)
+
+    expect(
+      await screen.findByRole('heading', { name: 'Receita por categoria' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Melhores clientes' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Maior receita: Consultoria, com R\$\s1\.800,00\./),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Maior receita: Acme Ltda, com R\$\s1\.200,00\./),
+    ).toBeInTheDocument()
+  })
+
+  it('leaves the rankings out when there is nothing to rank', async () => {
+    answer()
+    await renderSignedIn('/', fetchMock)
+    await screen.findByText('Receita')
+
+    expect(
+      screen.queryByRole('heading', { name: 'Receita por categoria' }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: 'Melhores clientes' }),
     ).not.toBeInTheDocument()
   })
 
