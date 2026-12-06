@@ -59,6 +59,7 @@ export default function RankedBars({ items }: Props) {
             width={130}
           />
           <Tooltip
+            isAnimationActive={false}
             cursor={{ fill: 'var(--glass-bg)' }}
             contentStyle={{
               background: 'var(--surface)',
