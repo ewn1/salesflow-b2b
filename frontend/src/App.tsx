@@ -4,6 +4,7 @@ import { logout } from './auth/authSlice'
 import ThemeToggle from './components/ThemeToggle'
 import { useAppDispatch, useAppSelector } from './hooks'
 import MainNav from './components/MainNav'
+import Logo from './components/Logo'
 
 function App() {
   const dispatch = useAppDispatch()
@@ -13,7 +14,10 @@ function App() {
   return (
     <div className={styles.shell}>
       <header className={`glass ${styles.header}`}>
-        <h1>Sales Flow B2B</h1>
+        <h1>
+          <Logo />
+          Sales Flow B2B
+        </h1>
         {status === 'authenticated' && <MainNav />}
         <div className={styles.actions}>
           <ThemeToggle />

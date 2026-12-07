@@ -1,0 +1,12 @@
+.logo {
+  flex: none;
+}
+
+/* Colors come from the theme tokens, so the mark follows dark and light. */
+.bar {
+  fill: var(--accent-fill);
+}
+
+.peak {
+  fill: var(--highlight);
+}

@@ -41,6 +41,15 @@ describe('header', () => {
     ).toBeInTheDocument()
     expect(getAccessToken()).toBeNull()
   })
+
+  it('shows the logo as decoration beside the app name', () => {
+    renderApp('/login')
+
+    const title = screen.getByRole('heading', { level: 1 })
+    // The text stays the accessible name; the drawing is not read twice.
+    expect(title).toHaveAccessibleName('Sales Flow B2B')
+    expect(title.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+  })
 })
 
 describe('footer', () => {
