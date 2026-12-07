@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { getAccessToken, saveTokens } from './auth/tokenStorage'
@@ -40,5 +40,25 @@ describe('header', () => {
       await screen.findByRole('heading', { name: 'Entrar' }),
     ).toBeInTheDocument()
     expect(getAccessToken()).toBeNull()
+  })
+})
+
+describe('footer', () => {
+  setupFetchMock()
+
+  it('credits the author and links to the source code', () => {
+    renderApp('/login')
+
+    const footer = screen.getByRole('contentinfo')
+    expect(footer).toHaveTextContent('projeto de portfólio de Edwim Marciano.')
+
+    const link = within(footer).getByRole('link', { name: 'Código no GitHub' })
+    expect(link).toHaveAttribute(
+      'href',
+      'https://github.com/ewn1/salesflow-b2b',
+    )
+    // Opens a new tab, so it must not hand the page over to the new one.
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 })

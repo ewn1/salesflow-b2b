@@ -8,6 +8,7 @@ import MainNav from './components/MainNav'
 function App() {
   const dispatch = useAppDispatch()
   const status = useAppSelector((state) => state.auth.status)
+  const year = new Date().getFullYear()
 
   return (
     <div className={styles.shell}>
@@ -30,6 +31,18 @@ function App() {
       <main className={styles.main}>
         <Outlet />
       </main>
+      <footer className={`glass ${styles.footer}`}>
+        <p>
+          © {year} · Sales Flow B2B, projeto de portfólio de Edwim Marciano.
+        </p>
+        <a
+          href="https://github.com/ewn1/salesflow-b2b"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Código no GitHub
+        </a>
+      </footer>
     </div>
   )
 }
