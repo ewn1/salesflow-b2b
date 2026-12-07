@@ -1,8 +1,11 @@
-import { useId, useState } from 'react'
+import { lazy, Suspense, useId, useState } from 'react'
 import type { MonthlySales } from './api'
+import ChartPlaceholder from './ChartPlaceholder'
 import { formatCurrency, formatInteger, formatMonthLong } from './format'
-import MonthlyColumns from './MonthlyColumns'
 import styles from './ChartPanel.module.css'
+
+// Recharts is the heaviest part of the app: load it only when a chart shows.
+const MonthlyColumns = lazy(() => import('./MonthlyColumns'))
 
 type Props = {
   // Every month of the period, already filled with zeros where there were no sales.
@@ -48,7 +51,12 @@ export default function MonthlyRevenue({ months, busy = false }: Props) {
 
       <p className={styles.summary}>{summary}</p>
 
-      {!asTable && <MonthlyColumns months={months} />}
+      {!asTable && (
+        // 280 is the chart's own height (see MonthlyColumns).
+        <Suspense fallback={<ChartPlaceholder height={280} />}>
+          <MonthlyColumns months={months} />
+        </Suspense>
+      )}
 
       {asTable && (
         <div className={styles.tableWrap}>

@@ -51,7 +51,7 @@ describe('RankedRevenue', () => {
     const user = userEvent.setup()
     setup()
 
-    expect(screen.getByText('bars-stub')).toBeInTheDocument()
+    expect(await screen.findByText('bars-stub')).toBeInTheDocument()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Ver como tabela' }))

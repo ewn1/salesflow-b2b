@@ -1,7 +1,9 @@
-import { useId, useState } from 'react'
+import { lazy, Suspense, useId, useState } from 'react'
+import ChartPlaceholder from './ChartPlaceholder'
 import { formatCurrency, formatInteger } from './format'
-import RankedBars from './RankedBars'
 import styles from './ChartPanel.module.css'
+
+const RankedBars = lazy(() => import('./RankedBars'))
 
 export type RankedItem = {
   // Stable identity for the list (a category name, a client id as text).
@@ -58,7 +60,14 @@ export default function RankedRevenue({
         {`Maior receita: ${top.label}, com ${formatCurrency(top.revenue)}.`}
       </p>
 
-      {!asTable && <RankedBars items={ranked} />}
+      {!asTable && (
+        // The bars' own height: 40px per row plus the margins (see RankedBars).
+        <Suspense
+          fallback={<ChartPlaceholder height={ranked.length * 40 + 30} />}
+        >
+          <RankedBars items={ranked} />
+        </Suspense>
+      )}
 
       {asTable && (
         <div className={styles.tableWrap}>

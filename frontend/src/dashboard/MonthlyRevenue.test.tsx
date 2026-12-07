@@ -99,7 +99,7 @@ describe('MonthlyRevenue', () => {
     const user = userEvent.setup()
     render(<MonthlyRevenue months={MONTHS} />)
 
-    expect(screen.getByText('columns-stub')).toBeInTheDocument()
+    expect(await screen.findByText('columns-stub')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Ver como tabela' }))
 

@@ -68,6 +68,14 @@
   opacity: 0.6;
 }
 
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--text-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel {
     transition: none;
