@@ -92,7 +92,7 @@ export default function RegisterPage() {
         }}
       >
         {errorMessage && (
-          <p role="alert" className="field-error">
+          <p role="alert" className="alert">
             {errorMessage}
           </p>
         )}

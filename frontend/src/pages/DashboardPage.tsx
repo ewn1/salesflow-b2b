@@ -77,7 +77,7 @@ export default function DashboardPage() {
       <PeriodFilter onChange={setPeriod} />
 
       {error && (
-        <div role="alert" className={styles.error}>
+        <div role="alert" className={`alert ${styles.error}`}>
           <p>Não foi possível carregar os dados do painel.</p>
           <button type="button" className="btn btn-secondary" onClick={reload}>
             Tentar de novo

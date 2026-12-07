@@ -69,7 +69,7 @@ function LoginPage() {
           />
         </div>
         {errorMessage && (
-          <p role="alert" className="field-error">
+          <p role="alert" className="alert">
             {errorMessage}
           </p>
         )}

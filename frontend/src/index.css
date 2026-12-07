@@ -251,3 +251,21 @@ a:hover {
   font-size: 0.875rem;
   color: var(--danger);
 }
+
+/* Box for an error that concerns a whole action (login, upload, loading
+  the dashboard), not one field. The text keeps the normal ink so the
+  contrast does not depend on the danger color; the border and tint carry
+   the "something went wrong" signal. */
+.alert {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--danger);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--text);
+  font-size: 0.9375rem;
+}
+
+.alert p {
+  margin: 0;
+}

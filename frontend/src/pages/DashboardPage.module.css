@@ -46,9 +46,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.5rem;
-  border: 1px solid var(--danger);
-  border-radius: 0.75rem;
 }
 
 /* While a new period loads, the figures on screen are the previous ones:

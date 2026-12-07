@@ -148,7 +148,7 @@ export default function UploadPage() {
         }}
       >
         {formError && (
-          <p role="alert" className="field-error">
+          <p role="alert" className="alert">
             {formError}
           </p>
         )}
