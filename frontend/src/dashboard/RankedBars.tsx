@@ -10,6 +10,7 @@ import {
 } from 'recharts'
 import { formatCompactCurrency, formatCurrency, formatInteger } from './format'
 import type { RankedItem } from './RankedRevenue'
+import { useMediaQuery } from '../useMediaQuery'
 
 type Props = {
   // Already ranked, biggest first: the first item is drawn at the top.
@@ -17,6 +18,9 @@ type Props = {
 }
 
 const ROW_HEIGHT = 40
+// On narrow screens the name sits above its bar, so each row needs more room.
+const COMPACT_ROW_HEIGHT = 52
+const COMPACT_TOP = 18
 const AXIS_HEIGHT = 30
 const AXIS_TICK = { fill: 'var(--text-muted)', fontSize: 12 }
 
@@ -26,6 +30,11 @@ function shorten(text: string, max = 18): string {
 }
 
 export default function RankedBars({ items }: Props) {
+  // Same breakpoint as the stacked header.
+  const compact = useMediaQuery('(max-width: 40rem)')
+  const rowHeight = compact ? COMPACT_ROW_HEIGHT : ROW_HEIGHT
+  const top = compact ? COMPACT_TOP : 0
+
   return (
     // The table view holds every value; the drawing is a picture of it.
     <div
@@ -34,12 +43,12 @@ export default function RankedBars({ items }: Props) {
     >
       <ResponsiveContainer
         width="100%"
-        height={items.length * ROW_HEIGHT + AXIS_HEIGHT}
+        height={items.length * rowHeight + AXIS_HEIGHT}
       >
         <BarChart
           data={items}
           layout="vertical"
-          margin={{ top: 0, right: 72, bottom: 0, left: 0 }}
+          margin={{ top, right: compact ? 64 : 72, bottom: 0, left: 0 }}
         >
           <CartesianGrid horizontal={false} stroke="var(--border)" />
           <XAxis
@@ -52,6 +61,7 @@ export default function RankedBars({ items }: Props) {
           <YAxis
             type="category"
             dataKey="label"
+            hide={compact}
             tickFormatter={(value: string) => shorten(value)}
             tick={AXIS_TICK}
             tickLine={false}
@@ -83,6 +93,22 @@ export default function RankedBars({ items }: Props) {
             maxBarSize={24}
             isAnimationActive={false}
           >
+            {compact && (
+              <LabelList
+                dataKey="label"
+                content={({ x, y, value }) => (
+                  // The name just above the start of its bar.
+                  <text
+                    x={Number(x)}
+                    y={Number(y) - 6}
+                    fill="var(--text-muted)"
+                    fontSize={12}
+                  >
+                    {shorten(String(value), 32)}
+                  </text>
+                )}
+              />
+            )}
             <LabelList
               dataKey="revenue"
               position="right"
