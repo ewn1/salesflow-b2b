@@ -2,148 +2,297 @@
 
 [![CI](https://github.com/ewn1/salesflow-b2b/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ewn1/salesflow-b2b/actions/workflows/ci.yml)
 
-A sales dashboard for B2B teams. Users sign up, import their sales from a CSV
-file and read aggregated numbers (revenue, sales by month and by category,
-top clients). Every user only ever sees their own data.
+Plataforma de gestão comercial para equipes de vendas B2B. A equipe importa as
+vendas a partir de planilhas (CSV) e acompanha os indicadores num painel:
+receita, ticket médio, evolução mensal, desempenho por categoria, segmento e
+região, e os melhores clientes. Cada conta enxerga somente os próprios dados.
 
-> **Status:** the backend (REST API) is complete and tested. The front end
-> (React + TypeScript) is the next step. Roadmap and known limitations are in
+<!-- GIF do fluxo (login, upload e painel) entra aqui -->
+
+> **Status:** a versão 1 está completa: API REST (backend) e aplicação web
+> (front end) com cadastro, login, importação de CSV e dashboard. Os próximos
+> passos do produto estão em [Roadmap](#roadmap) e o detalhe técnico em
 > [`docs/BACKLOG.md`](docs/BACKLOG.md).
 
-## Features
+## O problema
 
-- JWT authentication and public user registration
-- Clients and orders with full CRUD, search, filters and pagination
-- Per-user data isolation on every endpoint
-- Asynchronous CSV import (Celery + Redis) with progress tracking and a
-  per-row error report
-- Dashboard endpoints: summary, sales by month, sales by category, top clients
-- Automated tests (pytest) and lint (ruff) on every push through GitHub Actions
+Equipes comerciais de campo convivem com relatórios em planilha que chegam
+grandes, atrasados e difíceis de ler. Até alguém consolidar os números, a
+decisão sobre metas e clientes já passou. O Sales Flow importa essas planilhas
+em segundo plano, sem travar a tela, e transforma o resultado em indicadores
+prontos para a gestão.
 
-## Tech stack
+## O que o projeto faz
 
-Python 3.12, Django 6, Django REST Framework, SimpleJWT, PostgreSQL 16,
-Celery, Redis, Docker Compose, pytest, ruff, GitHub Actions.
+- Cadastro e login com JWT
+- Importação assíncrona de CSV (Celery + Redis), com acompanhamento do
+  progresso e relatório de erros linha a linha
+- CSV de exemplo para baixar na própria tela de importação
+- Dashboard com receita, número de pedidos, ticket médio e clientes ativos
+- Receita por mês, por categoria de produto, por segmento de cliente, por
+  região (UF) e os 10 melhores clientes
+- Filtro de período (últimos 30 e 90 dias, últimos 12 meses, todo o período ou
+  um intervalo de datas à escolha), aplicado a todos os indicadores
+- Tema escuro e claro, layout responsivo e gráficos com alternativa em tabela
+- Isolamento de dados por usuário em todos os endpoints
+- CRUD completo de clientes e pedidos, com busca, filtros e paginação (API)
 
-## Getting started
+## Stack
 
-Requirements: Docker with the Compose plugin.
+| Camada | Tecnologias |
+|---|---|
+| Backend | Python 3.12, Django 6, Django REST Framework, SimpleJWT, PostgreSQL 16, Celery, Redis |
+| Front end | React 19, TypeScript, Vite, Redux Toolkit, React Router, Recharts, CSS Modules |
+| Testes e qualidade | pytest, ruff, Vitest, Testing Library, ESLint, Prettier |
+| Infra | Docker Compose, GitHub Actions |
+
+## Como rodar localmente
+
+Requisitos: Docker com o plugin Compose e Node.js (versão LTS atual).
+
+### 1. Backend
 
 ```bash
 git clone https://github.com/ewn1/salesflow-b2b.git
 cd salesflow-b2b
 
-# Create your local configuration, then edit SECRET_KEY and POSTGRES_PASSWORD
+# Cria sua configuração local; depois edite SECRET_KEY e POSTGRES_PASSWORD
 cp .env.example .env
 
-# Build the images and start the API, worker, database and Redis
+# Constrói as imagens e sobe a API, o worker, o banco e o Redis
 docker compose up -d --build
 
-# Create the database tables
+# Cria as tabelas do banco
 docker compose exec web python manage.py migrate
 ```
 
-The API is now available at `http://localhost:8000/api/`.
+A API fica em `http://localhost:8000/api/`.
 
-### Try it
+### 2. Front end
 
 ```bash
-# 1. Create an account
+cd frontend
+npm install
+npm run dev
+```
+
+A aplicação fica em `http://localhost:5173`.
+
+### 3. Primeiro uso
+
+1. Crie uma conta na tela de cadastro.
+2. Na tela **Enviar vendas**, clique em **Baixar CSV de exemplo** e envie o
+   arquivo baixado. São 300 pedidos fictícios, com 3 linhas propositalmente
+   inválidas para mostrar o relatório de erros.
+3. Quando a importação terminar, siga o link para o **Painel**.
+
+Para gerar outro arquivo de exemplo (só usa a biblioteca padrão do Python, não
+precisa do Docker):
+
+```bash
+python3 backend/sales/sample_data.py --rows 300 --output vendas_exemplo.csv
+```
+
+### Experimentando só a API
+
+```bash
+# 1. Cria uma conta
 curl -X POST http://localhost:8000/api/auth/register/ \
   -H "Content-Type: application/json" \
   -d '{"username": "demo", "email": "demo@example.com", "password": "S3cure-pass-phrase!"}'
 
-# 2. Log in and keep the access token in a shell variable
+# 2. Faz login e guarda o access token numa variável do shell
 TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token/ \
   -H "Content-Type: application/json" \
   -d '{"username": "demo", "password": "S3cure-pass-phrase!"}' \
   | sed -E 's/.*"access":"([^"]+)".*/\1/')
 
-# 3. Call a protected endpoint with it
+# 3. Chama um endpoint protegido com ele
 curl http://localhost:8000/api/dashboard/summary/ \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-## Running the tests
+## Estrutura do projeto
+
+```text
+backend/      API Django (accounts, clients, sales e core)
+frontend/     Aplicação React + TypeScript
+docs/         Backlog e limitações conhecidas
+.github/      Pipeline de CI (GitHub Actions)
+```
+
+No front end, `frontend/src` é organizado por responsabilidade: `api/`
+(cliente HTTP), `auth/` (sessão e tokens), `dashboard/` (regras, gráficos e
+tabelas do painel), `uploads/` (acompanhamento da importação), `pages/` (telas)
+e `components/` (peças compartilhadas).
+
+## Decisões de arquitetura
+
+- **Processamento assíncrono.** O upload responde `202` na hora e a importação
+  roda no Celery. O front acompanha o progresso consultando o status.
+- **Filtros e agregações no servidor.** O período é aplicado em todos os
+  endpoints do dashboard, então o navegador nunca recebe mais dados do que
+  mostra. Os meses sem vendas são preenchidos com zero no front, para o
+  gráfico não "pular" meses.
+- **Uma regra, vários agrupamentos.** Categoria, segmento e região usam a mesma
+  view base no backend e o mesmo componente de ranking no front.
+- **Dinheiro como texto.** A API devolve valores como strings com duas casas
+  (`"1500.50"`) para não perder precisão no JSON; o front converte só na hora
+  de calcular e formatar.
+- **A API não escolhe palavras.** Um valor em branco no CSV chega como `null`,
+  e é a interface que decide o texto ("Sem categoria", "UF não informada").
+- **Acessibilidade desde o início.** Todo gráfico tem uma alternativa em
+  tabela, os estados de carregamento e erro são anunciados para leitores de
+  tela e o contraste das cores foi medido (WCAG AA) nos dois temas.
+- **Carregamento sob demanda.** A biblioteca de gráficos só é baixada quando o
+  painel precisa dela: o bundle principal caiu de 762 kB para 372 kB.
+
+## Testes
+
+- **Backend:** 141 testes (pytest) e lint com ruff.
+- **Front end:** 206 testes (Vitest + Testing Library), lint com ESLint,
+  formatação com Prettier e checagem de tipos no build.
+- **CI:** o GitHub Actions roda o backend (ruff + pytest) e o front end
+  (formatação, lint, testes e build) a cada push.
 
 ```bash
+# Backend
 docker compose exec web pytest -q
 docker compose exec web ruff check .
+
+# Front end
+cd frontend
+npm run format:check && npm run lint && npm test && npm run build
 ```
 
-## API reference
+## Roadmap
 
-All routes live under `/api/` and require `Authorization: Bearer <access-token>`,
-except registration and login.
+O Sales Flow nasceu como o primeiro módulo de uma ferramenta de gestão
+comercial completa. Próximos passos, em ordem:
 
-| Method | Route | Description |
+1. **Filtros do painel** por cliente, categoria, segmento, região e status do
+   pedido, e a opção de ver só a receita de pedidos concluídos.
+2. **Gestão de clientes (CRM):** lista com busca e paginação, ficha do cliente
+   com histórico de pedidos, cadastro e edição. A API já oferece o CRUD.
+3. **Gestão de pedidos:** lista, busca e edição pela interface.
+4. **Produção:** deploy, imagem de produção, armazenamento compartilhado dos
+   arquivos e endurecimento de segurança (veja abaixo).
+
+## Referência da API
+
+Todas as rotas ficam em `/api/` e exigem `Authorization: Bearer <access-token>`,
+exceto cadastro e login. Mensagens de erro saem em português quando a
+requisição envia `Accept-Language: pt-BR` (o front sempre envia).
+
+| Método | Rota | Descrição |
 |---|---|---|
-| POST | `/auth/register/` | Create an account (public) |
-| POST | `/auth/token/` | Log in and get `access` and `refresh` tokens (public) |
-| POST | `/auth/token/refresh/` | Get a new access token from a refresh token (public) |
-| GET, POST | `/clients/` | List (with `?search=`) or create clients |
-| GET, PUT, PATCH, DELETE | `/clients/{id}/` | Read, update or delete a client |
-| GET, POST | `/orders/` | List or create orders |
-| GET, PUT, PATCH, DELETE | `/orders/{id}/` | Read, update or delete an order |
-| POST | `/upload-csv/` | Upload a CSV file (field `file`); returns `202` and the `upload_id` |
-| GET | `/upload-csv/{upload_id}/status/` | Import status, progress and error report |
-| GET | `/dashboard/summary/` | Revenue, orders count, average ticket, active clients |
-| GET | `/dashboard/sales-by-month/` | Revenue and orders count per month, oldest first |
-| GET | `/dashboard/sales-by-category/` | Revenue and orders count per category, biggest first |
-| GET | `/dashboard/top-clients/` | Clients ranked by revenue (`?limit=`, 1 to 50, default 5) |
+| POST | `/auth/register/` | Cria uma conta (público) |
+| POST | `/auth/token/` | Login: devolve os tokens `access` e `refresh` (público) |
+| POST | `/auth/token/refresh/` | Obtém um novo `access` a partir do `refresh` (público) |
+| GET | `/auth/me/` | Dados do usuário logado |
+| GET, POST | `/clients/` | Lista (com `?search=`) ou cria clientes |
+| GET, PUT, PATCH, DELETE | `/clients/{id}/` | Lê, atualiza ou apaga um cliente |
+| GET, POST | `/orders/` | Lista ou cria pedidos |
+| GET, PUT, PATCH, DELETE | `/orders/{id}/` | Lê, atualiza ou apaga um pedido |
+| POST | `/upload-csv/` | Envia um CSV (campo `file`); responde `202` e o `upload_id` |
+| GET | `/upload-csv/{upload_id}/status/` | Status da importação, progresso e relatório de erros |
+| GET | `/dashboard/summary/` | Receita, número de pedidos, ticket médio e clientes ativos |
+| GET | `/dashboard/sales-by-month/` | Receita e pedidos por mês, do mais antigo ao mais recente |
+| GET | `/dashboard/sales-by-category/` | Receita e pedidos por categoria, do maior ao menor |
+| GET | `/dashboard/sales-by-segment/` | Receita e pedidos por segmento do cliente, do maior ao menor |
+| GET | `/dashboard/sales-by-state/` | Receita e pedidos por UF do cliente, do maior ao menor |
+| GET | `/dashboard/top-clients/` | Clientes por receita (`?limit=`, de 1 a 50, padrão 5) |
 
-List endpoints are paginated (20 per page, `?page=`). The order list also
-accepts `?search=` (order number, client name or category), `?status=` and a
-period filter, `?order_date_after=YYYY-MM-DD` and `?order_date_before=YYYY-MM-DD`
-(the end date is inclusive). The four dashboard endpoints accept the same
-period filter. Invalid parameters return `400`.
+As listas são paginadas (20 por página, `?page=`). A lista de pedidos também
+aceita `?search=` (número do pedido, nome do cliente ou categoria), `?status=`
+e filtro de período, `?order_date_after=AAAA-MM-DD` e
+`?order_date_before=AAAA-MM-DD` (a data final é inclusiva). Todos os endpoints
+do dashboard aceitam o mesmo filtro de período. Parâmetros inválidos devolvem
+`400`. Nos agrupamentos por categoria, segmento e UF, um valor em branco vem
+como `null`.
 
-### Business rules behind the numbers
+### Regras de negócio por trás dos números
 
-- **Data isolation:** every query is scoped to the logged-in user; another
-  user's data is never returned.
-- **Revenue:** cancelled orders are excluded. Pending and processing orders are
-  counted.
-- **Months** are computed in the `America/Sao_Paulo` time zone.
-- **Money** is returned as strings with two decimals (for example `"1500.50"`),
-  so no precision is lost in JSON.
+- **Isolamento de dados:** toda consulta é restrita ao usuário logado; dados de
+  outro usuário nunca são devolvidos.
+- **Receita:** pedidos cancelados ficam de fora. Pedidos pendentes e em
+  processamento entram na conta.
+- **Meses** são calculados no fuso `America/Sao_Paulo`.
+- **Valores monetários** são devolvidos como strings com duas casas (por
+  exemplo `"1500.50"`).
 
-## CSV import
+## Importação de CSV
 
-Send the file to `POST /api/upload-csv/` as `multipart/form-data`. Processing
-runs in the background; poll `GET /api/upload-csv/{upload_id}/status/` to
-follow the progress.
+Envie o arquivo para `POST /api/upload-csv/` como `multipart/form-data`. O
+processamento roda em segundo plano; consulte
+`GET /api/upload-csv/{upload_id}/status/` para acompanhar o progresso.
 
-| Column | Required | Notes |
+| Coluna | Obrigatória | Observações |
 |---|---|---|
-| `documento_cliente` | yes | CPF or CNPJ, with or without punctuation (stored as digits) |
-| `nome_cliente` | yes | |
-| `numero_pedido` | yes | Unique per client |
-| `data_pedido` | yes | `YYYY-MM-DD` or `DD/MM/YYYY` |
-| `valor_pedido` | yes | `1500.50`, `1500,50` or `1.500,50` |
-| `status_pedido` | yes | `Pendente`, `Processando`, `Concluido` or `Cancelado` (accents optional) |
-| `email_cliente`, `telefone_cliente`, `segmento_cliente`, `estado_cliente`, `categoria_produto` | no | |
+| `documento_cliente` | sim | CPF ou CNPJ, com ou sem pontuação (guardado só com dígitos) |
+| `nome_cliente` | sim | |
+| `numero_pedido` | sim | Único por cliente |
+| `data_pedido` | sim | `AAAA-MM-DD` ou `DD/MM/AAAA` |
+| `valor_pedido` | sim | `1500.50`, `1500,50` ou `1.500,50` |
+| `status_pedido` | sim | `Pendente`, `Processando`, `Concluido` ou `Cancelado` (acentos opcionais) |
+| `email_cliente`, `telefone_cliente`, `segmento_cliente`, `estado_cliente`, `categoria_produto` | não | |
 
-- The delimiter (`,` or `;`) and the encoding (UTF-8 with or without BOM, or
-  Windows-1252) are detected automatically. Maximum size: 5 MB.
-- Rows with problems are skipped and listed in the error report with their line
-  number; the other rows are still imported.
-- Importing the same file again updates the existing records instead of
-  duplicating them.
+- O separador (`,` ou `;`) e a codificação (UTF-8 com ou sem BOM, ou
+  Windows-1252) são detectados automaticamente. Tamanho máximo: 5 MB.
+- Linhas com problema são puladas e listadas no relatório de erros com o número
+  da linha; as demais são importadas normalmente.
+- Importar o mesmo arquivo de novo atualiza os registros existentes em vez de
+  duplicá-los.
 
-## Production notes
+## Segurança
 
-The provided Docker Compose setup is meant for development (code mounted into
-the container, auto-reload, test tooling installed). A production image is on
-the backlog.
+O front end guarda os tokens de sessão (`access` e `refresh`) no
+`localStorage`. É uma escolha simples, com um custo conhecido: qualquer script
+que rode na página (por exemplo, por uma falha de XSS) consegue ler esses
+tokens. Por isso o projeto não renderiza HTML vindo de dados e conta com o
+escape padrão do React.
 
-Before starting the containers on a Linux server, adjust the kernel memory
-setting that Redis needs:
+Para a versão em produção, o caminho planejado é: `refresh` token em cookie
+`HttpOnly` + `SameSite` com proteção contra CSRF, `access` token só em memória
+e uma política de segurança de conteúdo (CSP) restritiva.
+
+## Notas de produção
+
+A configuração do Docker Compose fornecida serve para desenvolvimento (código
+montado no contêiner, recarga automática, ferramentas de teste instaladas). Uma
+imagem de produção está no roadmap.
+
+Antes de subir os contêineres num servidor Linux, ajuste a configuração de
+memória do kernel de que o Redis precisa:
 
 ```bash
-# Enable memory overcommit for the current session
+# Habilita o overcommit de memória na sessão atual
 sudo sysctl vm.overcommit_memory=1
 
-# Make the change permanent across reboots
+# Torna a mudança permanente após reinicializações
 echo "vm.overcommit_memory = 1" | sudo tee -a /etc/sysctl.conf
 ```
+
+## Como este projeto foi construído
+
+Construí o Sales Flow B2B em parceria com o Claude (Anthropic), usado como
+colaborador de ensino, passo a passo. O combinado era que eu entendesse cada
+linha que entrava no repositório:
+
+- Cada funcionalidade começou por um **teste que falha**, depois o código
+  mínimo para passar e só então o commit (red → green).
+- Eu executei todos os comandos, li as saídas e decidi o que entrava. A IA
+  propunha, explicava o porquê e corrigia quando eu apontava um erro.
+- Antes de cada commit rodo o mesmo ritual: formatação, lint, testes e build.
+  O CI repete tudo a cada push.
+- Decisões de produto e de design (escopo da v1, estrutura do painel, escolha
+  do logo, o que ficar para depois) foram minhas.
+
+Também aprendi com os erros do caminho: uma hipótese errada sobre um bug de
+tooltip dos gráficos foi descartada com dados do navegador antes da correção
+definitiva, e a checagem de tipos do build já pegou um teste desatualizado que
+os testes, sozinhos, deixavam passar.
+
+## Autor
+
+**Edwim Marciano** · [GitHub](https://github.com/ewn1)
