@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { jsonResponse, setupFetchMock } from '../test/http'
@@ -93,6 +93,34 @@ describe('UploadPage', () => {
     ).toBeInTheDocument()
     expect(screen.getByLabelText('Arquivo CSV')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Enviar' })).toBeInTheDocument()
+  })
+
+  it('offers a sample CSV to download', async () => {
+    await renderSignedIn('/upload', fetchMock)
+
+    const link = screen.getByRole('link', { name: 'Baixar CSV de exemplo' })
+    expect(link).toHaveAttribute('href', '/vendas_exemplo.csv')
+    // Saves the file instead of opening it as text in the browser.
+    expect(link).toHaveAttribute('download')
+  })
+
+  it('points to the dashboard once the import is complete', async () => {
+    await startUpload(
+      statusPayload({
+        status: 'COMPLETED',
+        total_records: 2,
+        processed_records: 2,
+      }),
+    )
+
+    const status = screen.getByRole('status')
+    await waitFor(() =>
+      expect(status).toHaveTextContent('Abra o Painel para ver os dados.'),
+    )
+    // Inside the status, so it is not the "Painel" link of the main nav.
+    expect(
+      within(status).getByRole('link', { name: 'Painel' }),
+    ).toHaveAttribute('href', '/')
   })
 
   it('sends the chosen file as the "file" field of a multipart body', async () => {

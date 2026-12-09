@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { Link } from 'react-router'
 import { ApiError, request } from '../api/client'
 import { useUploadStatus } from '../uploads/useUploadStatus'
 import type { UploadStatus } from '../uploads/useUploadStatus'
@@ -55,6 +56,11 @@ function ImportProgress({ upload }: { upload: UploadStatus }) {
             <p>
               {upload.processed_records} de {upload.total_records} registros
               processados.
+            </p>
+          )}
+          {upload.processed_records > 0 && (
+            <p>
+              Abra o <Link to="/">Painel</Link> para ver os dados.
             </p>
           )}
           {errors > 0 && (
@@ -175,6 +181,12 @@ export default function UploadPage() {
             </p>
           )}
         </div>
+        <p className={styles.hint}>
+          Não tem um arquivo à mão?{' '}
+          <a href="/vendas_exemplo.csv" download>
+            Baixar CSV de exemplo
+          </a>
+        </p>
         <button type="submit" className="btn btn-primary" disabled={submitting}>
           {submitting ? 'Enviando...' : 'Enviar'}
         </button>

@@ -1,0 +1,301 @@
+documento_cliente,nome_cliente,email_cliente,telefone_cliente,segmento_cliente,estado_cliente,numero_pedido,data_pedido,valor_pedido,categoria_produto,status_pedido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0001,2026-01-02,21355.54,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0002,2026-01-07,4548.29,Hardware,Concluido
+32614537000160,Orion Varejo ME,compras@orionvarejo.com.br,81954634663,Varejo,PE,PED-2026-0003,2026-01-09,8827.65,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0004,2026-01-12,5370.60,Consultoria,Concluido
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0005,2026-01-12,2138.17,Treinamento,Concluido
+12517517000196,Imperial Varejo ME,compras@imperialvarejo.com.br,11931726318,Varejo,SP,PED-2026-0006,2026-01-15,6540.48,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0007,2026-01-17,5159.65,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0008,2026-01-23,2675.66,Suporte Mensal,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0009,2026-01-24,6389.73,Treinamento,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0010,2026-01-29,8580.70,Hardware,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0011,2026-01-30,1493.98,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0012,2026-01-31,905.70,Suporte Mensal,Concluido
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0013,2026-02-09,1948.46,Suporte Mensal,Concluido
+28688676000151,Concordia Logistica S/A,compras@concordialogistica.com.br,81907869910,Logistica,PE,PED-2026-0014,2026-02-10,2338.51,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0015,2026-02-11,831.52,Suporte Mensal,Pendente
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0016,2026-02-11,11485.01,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0017,2026-02-14,2452.84,Treinamento,Concluido
+90377459000183,Prisma Tech ME,compras@prismatech.com.br,11986728778,Tecnologia,SP,PED-2026-0018,2026-02-14,3900.94,Licenca Anual,Pendente
+56623995000123,Aurora Industria S/A,compras@auroraindustria.com.br,31937385696,Industria,MG,PED-2026-0019,2026-02-16,2743.84,Hardware,Cancelado
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0020,2026-02-17,4790.88,Treinamento,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0021,2026-02-19,8767.47,Consultoria,Concluido
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0022,2026-02-19,2645.83,Suporte Mensal,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0023,2026-02-20,7274.47,Hardware,Concluido
+56623995000123,Aurora Industria S/A,compras@auroraindustria.com.br,31937385696,Industria,MG,PED-2026-0024,2026-02-20,6111.76,Licenca Anual,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0025,2026-02-24,1634.28,Hardware,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0026,2026-02-24,9460.44,Licenca Anual,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0027,2026-02-26,5513.91,Treinamento,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0028,2026-02-27,4949.84,Treinamento,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0029,2026-03-02,14470.41,Consultoria,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0030,2026-03-04,11473.06,Licenca Anual,Concluido
+04216175000142,Fenix Saude Ltda,compras@fenixsaude.com.br,21909510312,Saude,RJ,PED-2026-0031,2026-03-04,7907.87,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0032,2026-03-05,6480.53,Hardware,Concluido
+90377459000183,Prisma Tech ME,compras@prismatech.com.br,11986728778,Tecnologia,SP,PED-2026-0033,2026-03-05,552.12,Suporte Mensal,Concluido
+20776478000124,Alianca Industria ME,compras@aliancaindustria.com.br,81939823450,Industria,PE,PED-2026-0034,2026-03-05,5183.78,Treinamento,Cancelado
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0035,2026-03-06,4669.21,Licenca Anual,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0036,2026-03-07,4181.18,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0037,2026-03-08,13202.87,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0038,2026-03-08,1877.03,Suporte Mensal,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0039,2026-03-12,12812.87,Licenca Anual,Pendente
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0040,2026-03-18,3338.54,Treinamento,Pendente
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0041,2026-03-18,3104.84,Treinamento,Concluido
+28688676000151,Concordia Logistica S/A,compras@concordialogistica.com.br,81907869910,Logistica,PE,PED-2026-0042,2026-03-20,6031.97,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0043,2026-03-22,1045.70,Suporte Mensal,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0044,2026-03-22,12823.51,Licenca Anual,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0045,2026-03-26,7218.46,Treinamento,Pendente
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0046,2026-03-27,1688.84,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0047,2026-03-29,5568.56,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0048,2026-04-01,3791.70,Treinamento,Concluido
+28688676000151,Concordia Logistica S/A,compras@concordialogistica.com.br,81907869910,Logistica,PE,PED-2026-0049,2026-04-01,1325.62,Treinamento,Cancelado
+04216175000142,Fenix Saude Ltda,compras@fenixsaude.com.br,21909510312,Saude,RJ,PED-2026-0050,2026-04-02,1125.21,Suporte Mensal,Cancelado
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0051,2026-04-03,6664.75,Hardware,Concluido
+20776478000124,Alianca Industria ME,compras@aliancaindustria.com.br,81939823450,Industria,PE,PED-2026-0052,2026-04-03,709.39,Suporte Mensal,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0053,2026-04-04,5319.84,Licenca Anual,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0054,2026-04-06,5221.74,Hardware,Concluido
+90377459000183,Prisma Tech ME,compras@prismatech.com.br,11986728778,Tecnologia,SP,PED-2026-0055,2026-04-07,6505.11,Licenca Anual,Pendente
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0056,2026-04-09,2565.88,Suporte Mensal,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0057,2026-04-11,8255.38,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0058,2026-04-13,4701.25,Consultoria,Pendente
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0059,2026-04-14,7837.88,Licenca Anual,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0060,2026-04-14,8849.51,Consultoria,Pendente
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0061,2026-04-14,1548.85,Suporte Mensal,Concluido
+73863413000112,Concordia Educacao Ltda,compras@concordiaeducacao.com.br,81906789850,Educacao,PE,PED-2026-0062,2026-04-16,5796.50,Consultoria,Concluido
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0063,2026-04-17,5637.61,Consultoria,Concluido
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0064,2026-04-18,8828.15,Consultoria,Concluido
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0065,2026-04-20,6800.07,Licenca Anual,Concluido
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0066,2026-04-21,3851.92,Treinamento,Pendente
+12517517000196,Imperial Varejo ME,compras@imperialvarejo.com.br,11931726318,Varejo,SP,PED-2026-0067,2026-04-22,5857.16,Hardware,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0068,2026-04-25,6717.50,Treinamento,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0069,2026-04-27,7316.69,Hardware,Pendente
+56623995000123,Aurora Industria S/A,compras@auroraindustria.com.br,31937385696,Industria,MG,PED-2026-0070,2026-04-27,3692.18,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0071,2026-04-30,1301.81,Suporte Mensal,Concluido
+90377459000183,Prisma Tech ME,compras@prismatech.com.br,11986728778,Tecnologia,SP,PED-2026-0072,2026-04-30,7131.75,Licenca Anual,Pendente
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0073,2026-05-01,2696.06,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0074,2026-05-07,1705.38,Hardware,Concluido
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0075,2026-05-07,1609.95,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0076,2026-05-08,4780.34,Treinamento,Concluido
+73863413000112,Concordia Educacao Ltda,compras@concordiaeducacao.com.br,81906789850,Educacao,PE,PED-2026-0077,2026-05-08,9842.28,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0078,2026-05-09,1060.82,Suporte Mensal,Pendente
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0079,2026-05-09,11557.62,Licenca Anual,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0080,2026-05-10,5347.36,Hardware,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0081,2026-05-10,7790.80,Hardware,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0082,31/02/2026,7129.06,Licenca Anual,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0083,2026-05-12,7857.59,Hardware,Concluido
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0084,2026-05-14,1748.66,Suporte Mensal,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0085,2026-05-15,1623.14,Hardware,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0086,2026-05-16,13052.82,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0087,2026-05-18,4001.27,Suporte Mensal,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0088,2026-05-20,13918.98,Licenca Anual,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0089,2026-05-21,3885.09,Consultoria,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0090,2026-05-21,4748.50,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0091,2026-05-22,6881.16,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0092,2026-05-23,8058.78,Consultoria,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0093,2026-05-24,2251.09,Suporte Mensal,Concluido
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0094,2026-05-27,2393.48,Suporte Mensal,Concluido
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0095,2026-05-27,10806.75,Licenca Anual,Cancelado
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0096,2026-05-29,866.71,Suporte Mensal,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0097,2026-05-30,15167.05,Licenca Anual,Cancelado
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0098,2026-05-30,12x0.00,Treinamento,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0099,2026-05-31,10179.45,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0100,2026-06-03,1076.31,Suporte Mensal,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0101,2026-06-03,13505.64,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0102,2026-06-05,4259.44,Suporte Mensal,Concluido
+73863413000112,Concordia Educacao Ltda,compras@concordiaeducacao.com.br,81906789850,Educacao,PE,PED-2026-0103,2026-06-05,2541.51,Treinamento,Concluido
+12517517000196,Imperial Varejo ME,compras@imperialvarejo.com.br,11931726318,Varejo,SP,PED-2026-0104,2026-06-06,6169.06,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0105,2026-06-10,5946.61,Treinamento,Concluido
+90377459000183,Prisma Tech ME,compras@prismatech.com.br,11986728778,Tecnologia,SP,PED-2026-0106,2026-06-13,1987.05,Suporte Mensal,Pendente
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0107,2026-06-16,2282.87,Hardware,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0108,2026-06-16,5667.60,Treinamento,Pendente
+04216175000142,Fenix Saude Ltda,compras@fenixsaude.com.br,21909510312,Saude,RJ,PED-2026-0109,2026-06-16,8877.90,Licenca Anual,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0110,2026-06-18,17259.40,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0111,2026-06-22,4189.38,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0112,2026-06-24,3198.10,Treinamento,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0113,2026-06-25,5844.73,Consultoria,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0114,2026-06-28,3865.06,Suporte Mensal,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0115,2026-06-29,13969.33,Licenca Anual,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0116,2026-07-02,6093.94,Hardware,Pendente
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0117,2026-07-02,945.50,Hardware,Concluido
+90377459000183,Prisma Tech ME,compras@prismatech.com.br,11986728778,Tecnologia,SP,PED-2026-0118,2026-07-03,2105.19,Suporte Mensal,Pendente
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0119,2026-07-04,2758.46,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0120,2026-07-05,2968.27,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0121,2026-07-05,14066.31,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0122,2026-07-06,10057.07,Hardware,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0123,2026-07-07,13629.23,Consultoria,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0124,2026-07-08,12536.28,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0125,2026-07-10,15842.98,Consultoria,Concluido
+73863413000112,Concordia Educacao Ltda,compras@concordiaeducacao.com.br,81906789850,Educacao,PE,PED-2026-0126,2026-07-10,3831.80,Hardware,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0127,2026-07-12,3819.61,Treinamento,Concluido
+32614537000160,Orion Varejo ME,compras@orionvarejo.com.br,81954634663,Varejo,PE,PED-2026-0128,2026-07-12,4636.62,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0129,2026-07-14,8115.07,Treinamento,Concluido
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0130,2026-07-14,6435.80,Consultoria,Cancelado
+47553014000154,Vanguarda Logistica Ltda,compras@vanguardalogistica.com.br,71955177213,Logistica,BA,PED-2026-0131,2026-07-15,9525.59,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0132,2026-07-17,6713.33,Treinamento,Pendente
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0133,2026-07-17,2998.43,Treinamento,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0134,2026-07-18,7911.56,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0135,2026-07-19,13679.65,Consultoria,Pendente
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0136,2026-07-21,16148.39,Consultoria,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0137,2026-07-21,14133.23,Licenca Anual,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0138,2026-07-23,2612.15,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0139,2026-07-23,15997.64,Licenca Anual,Concluido
+32614537000160,Orion Varejo ME,compras@orionvarejo.com.br,81954634663,Varejo,PE,PED-2026-0140,2026-07-23,6630.74,Hardware,Concluido
+90377459000183,Prisma Tech ME,compras@prismatech.com.br,11986728778,Tecnologia,SP,PED-2026-0141,2026-07-23,624.00,Suporte Mensal,Cancelado
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0142,2026-07-24,6887.90,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0143,2026-07-24,2716.81,Hardware,Cancelado
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0144,2026-07-26,2587.55,Treinamento,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0145,2026-07-26,13878.13,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0146,2026-07-28,4129.23,Suporte Mensal,Cancelado
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0147,2026-07-29,2353.44,Treinamento,Cancelado
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0148,2026-07-29,5689.49,Hardware,Pendente
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0149,2026-07-29,7199.61,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0150,2026-07-31,1540.72,Suporte Mensal,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0151,2026-08-02,3833.86,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0152,2026-08-03,3381.12,Suporte Mensal,Concluido
+04216175000142,Fenix Saude Ltda,compras@fenixsaude.com.br,21909510312,Saude,RJ,PED-2026-0153,2026-08-05,3182.70,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0154,2026-08-06,6266.69,Treinamento,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0155,2026-08-06,14286.69,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0156,2026-08-07,4760.17,Treinamento,Concluido
+56623995000123,Aurora Industria S/A,compras@auroraindustria.com.br,31937385696,Industria,MG,PED-2026-0157,2026-08-08,14943.37,Licenca Anual,Pendente
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0158,2026-08-09,10028.45,Licenca Anual,Cancelado
+04216175000142,Fenix Saude Ltda,compras@fenixsaude.com.br,21909510312,Saude,RJ,PED-2026-0159,2026-08-09,8572.36,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0160,2026-08-11,6936.88,Hardware,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0161,2026-08-11,18273.72,Licenca Anual,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0162,2026-08-11,7888.57,Consultoria,Pendente
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0163,2026-08-11,9745.44,Licenca Anual,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0164,2026-08-11,6692.83,Hardware,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0165,2026-08-12,17862.03,Licenca Anual,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0166,2026-08-15,6261.75,Treinamento,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0167,2026-08-15,13195.27,Licenca Anual,Pendente
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0168,2026-08-17,4096.47,Hardware,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0169,2026-08-18,7125.41,Consultoria,Concluido
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0170,2026-08-18,12303.48,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0171,2026-08-20,10716.09,Consultoria,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0172,2026-08-21,12966.08,Consultoria,Cancelado
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0173,2026-08-22,14222.56,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0174,2026-08-24,1031.43,Suporte Mensal,Concluido
+42091325000107,Sinergia Tech Ltda,compras@sinergiatech.com.br,11906729990,Tecnologia,SP,PED-2026-0175,2026-08-26,6141.94,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0176,2026-08-28,7229.52,Hardware,Pendente
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0177,2026-08-28,7914.10,Treinamento,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0178,2026-08-28,16445.91,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0179,2026-08-29,1635.23,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0180,2026-08-29,10725.19,Licenca Anual,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0181,2026-09-01,11357.88,Licenca Anual,Cancelado
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0182,2026-09-02,16891.99,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0183,2026-09-02,1244.84,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0184,2026-09-03,2584.47,Suporte Mensal,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0185,2026-09-03,12517.09,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0186,2026-09-05,8000.14,Treinamento,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0187,2026-09-05,3460.37,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0188,2026-09-08,4193.00,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0189,2026-09-09,2428.78,Treinamento,Cancelado
+28688676000151,Concordia Logistica S/A,compras@concordialogistica.com.br,81907869910,Logistica,PE,PED-2026-0190,2026-09-09,2425.40,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0191,2026-09-10,15908.40,Consultoria,Concluido
+20776478000124,Alianca Industria ME,compras@aliancaindustria.com.br,81939823450,Industria,PE,PED-2026-0192,2026-09-10,2482.70,Suporte Mensal,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0193,2026-09-11,3239.35,Hardware,Cancelado
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0194,2026-09-12,6823.74,Hardware,Pendente
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0195,2026-09-12,14803.43,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0196,2026-09-15,7059.08,Consultoria,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0197,2026-09-15,10775.79,Licenca Anual,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0198,2026-09-16,1000.56,Suporte Mensal,Cancelado
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0199,2026-09-17,1884.67,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0200,2026-09-20,6554.25,Treinamento,Concluido
+32614537000160,Orion Varejo ME,compras@orionvarejo.com.br,81954634663,Varejo,PE,PED-2026-0201,2026-09-20,2578.86,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0202,2026-09-21,9759.14,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0203,2026-09-21,4595.52,Treinamento,Pendente
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0204,2026-09-21,2545.52,Hardware,Concluido
+28688676000151,Concordia Logistica S/A,compras@concordialogistica.com.br,81907869910,Logistica,PE,PED-2026-0205,2026-09-22,9978.77,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0206,2026-09-23,11819.14,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0207,2026-09-23,10392.36,Consultoria,Concluido
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0208,2026-09-23,967.36,Suporte Mensal,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0209,2026-09-23,2634.12,Suporte Mensal,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0210,2026-09-24,2259.47,Suporte Mensal,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0211,2026-09-24,3279.18,Treinamento,Concluido
+56623995000123,Aurora Industria S/A,compras@auroraindustria.com.br,31937385696,Industria,MG,PED-2026-0212,2026-09-24,3298.01,Treinamento,Concluido
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0213,2026-09-25,13711.88,Licenca Anual,Concluido
+32614537000160,Orion Varejo ME,compras@orionvarejo.com.br,81954634663,Varejo,PE,PED-2026-0214,2026-09-25,1769.13,Suporte Mensal,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0215,2026-09-27,2179.65,Treinamento,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0216,2026-09-28,7033.00,Licenca Anual,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0217,2026-09-29,4612.98,Treinamento,Pendente
+90377459000183,Prisma Tech ME,compras@prismatech.com.br,11986728778,Tecnologia,SP,PED-2026-0218,2026-09-30,8995.55,Consultoria,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0219,2026-10-02,15802.55,Consultoria,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0220,2026-10-03,1319.98,Treinamento,Pendente
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0221,2026-10-04,5255.67,Licenca Anual,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0222,2026-10-06,2141.27,Suporte Mensal,Pendente
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0223,2026-10-06,1594.20,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0224,2026-10-07,12109.20,Consultoria,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0225,2026-10-08,1908.86,Suporte Mensal,Concluido
+42091325000107,Sinergia Tech Ltda,compras@sinergiatech.com.br,11906729990,Tecnologia,SP,PED-2026-0226,2026-10-08,12038.96,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0227,2026-10-09,5152.87,Hardware,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0228,2026-10-09,3230.04,Suporte Mensal,Concluido
+04216175000142,Fenix Saude Ltda,compras@fenixsaude.com.br,21909510312,Saude,RJ,PED-2026-0229,2026-10-09,12919.09,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0230,2026-10-10,16358.86,Licenca Anual,Pendente
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0231,2026-10-10,4614.52,Treinamento,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0232,2026-10-10,2127.39,Hardware,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0233,2026-10-11,3337.18,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0234,2026-10-12,16187.11,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0235,2026-10-13,3302.00,Suporte Mensal,Concluido
+35594951000158,Uniao Educacao Ltda,compras@uniaoeducacao.com.br,71938285503,Educacao,BA,PED-2026-0236,2026-10-15,2493.01,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0237,2026-10-16,14342.38,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0238,2026-10-17,3080.31,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0239,2026-10-18,8100.25,Treinamento,Concluido
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0240,2026-10-18,2518.12,Suporte Mensal,Concluido
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0241,2026-10-18,8564.25,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0242,2026-10-20,3705.64,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0243,2026-10-22,12530.06,Consultoria,Cancelado
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0244,2026-10-24,12097.16,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0245,2026-10-25,3845.97,Hardware,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0246,2026-10-26,13561.50,Consultoria,Pendente
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0247,2026-10-26,11441.14,Consultoria,Concluido
+35594951000158,Uniao Educacao Ltda,compras@uniaoeducacao.com.br,71938285503,Educacao,BA,PED-2026-0248,2026-10-26,8275.95,Licenca Anual,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0249,2026-10-27,5628.56,Hardware,Cancelado
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0250,2026-10-28,2521.82,Hardware,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0251,2026-10-28,3763.48,Licenca Anual,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0252,2026-10-29,8742.22,Treinamento,Concluido
+32614537000160,Orion Varejo ME,compras@orionvarejo.com.br,81954634663,Varejo,PE,PED-2026-0253,2026-10-29,3294.78,Treinamento,Concluido
+28688676000151,Concordia Logistica S/A,compras@concordialogistica.com.br,81907869910,Logistica,PE,PED-2026-0254,2026-10-29,4329.07,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0255,2026-10-30,7276.26,Licenca Anual,Pendente
+32614537000160,Orion Varejo ME,compras@orionvarejo.com.br,81954634663,Varejo,PE,PED-2026-0256,2026-11-02,1825.36,Suporte Mensal,Atrasado
+42091325000107,Sinergia Tech Ltda,compras@sinergiatech.com.br,11906729990,Tecnologia,SP,PED-2026-0257,2026-11-02,4198.05,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0258,2026-11-03,4904.00,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0259,2026-11-03,8179.56,Hardware,Concluido
+20776478000124,Alianca Industria ME,compras@aliancaindustria.com.br,81939823450,Industria,PE,PED-2026-0260,2026-11-04,8561.47,Consultoria,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0261,2026-11-05,7964.12,Consultoria,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0262,2026-11-06,17783.20,Licenca Anual,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0263,2026-11-07,2994.72,Hardware,Concluido
+35594951000158,Uniao Educacao Ltda,compras@uniaoeducacao.com.br,71938285503,Educacao,BA,PED-2026-0264,2026-11-08,4193.80,Consultoria,Cancelado
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0265,2026-11-10,8434.75,Consultoria,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0266,2026-11-10,11975.57,Hardware,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0267,2026-11-10,9942.36,Licenca Anual,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0268,2026-11-17,4126.77,Hardware,Concluido
+45377076000102,Nexo Tech Ltda,compras@nexotech.com.br,21978961459,Tecnologia,RJ,PED-2026-0269,2026-11-18,2371.58,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0270,2026-11-19,12890.07,Licenca Anual,Pendente
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0271,2026-11-20,10987.84,Consultoria,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0272,2026-11-21,3037.73,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0273,2026-11-22,9076.32,Hardware,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0274,2026-11-23,5338.87,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0275,2026-11-24,1539.23,Hardware,Concluido
+12517517000196,Imperial Varejo ME,compras@imperialvarejo.com.br,11931726318,Varejo,SP,PED-2026-0276,2026-11-25,4076.48,Licenca Anual,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0277,2026-11-26,4443.74,Hardware,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0278,2026-11-26,7797.61,Consultoria,Concluido
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0279,2026-11-27,6240.18,Treinamento,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0280,2026-11-27,13947.40,Licenca Anual,Concluido
+14665841000131,Serra Logistica S/A,compras@serralogistica.com.br,51925714784,Logistica,RS,PED-2026-0281,2026-11-27,2705.89,Hardware,Concluido
+70823176000177,Vertice Saude Ltda,compras@verticesaude.com.br,47956792612,Saude,SC,PED-2026-0282,2026-11-28,2588.45,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0283,2026-11-29,3839.91,Treinamento,Concluido
+58800797000166,Vertice Varejo ME,compras@verticevarejo.com.br,51960597444,Varejo,RS,PED-2026-0284,2026-11-30,9222.80,Licenca Anual,Concluido
+20776478000124,Alianca Industria ME,compras@aliancaindustria.com.br,81939823450,Industria,PE,PED-2026-0285,2026-11-30,5836.12,Consultoria,Cancelado
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0286,2026-12-01,5371.05,Treinamento,Concluido
+12517517000196,Imperial Varejo ME,compras@imperialvarejo.com.br,11931726318,Varejo,SP,PED-2026-0287,2026-12-01,1712.74,Suporte Mensal,Pendente
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0288,2026-12-02,3214.10,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0289,2026-12-03,3195.46,Suporte Mensal,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0290,2026-12-03,3760.47,Suporte Mensal,Concluido
+28754377000169,Vanguarda Varejo S/A,compras@vanguardavarejo.com.br,81917758595,Varejo,PE,PED-2026-0291,2026-12-04,12436.87,Consultoria,Pendente
+17232410000184,Delta Logistica ME,compras@deltalogistica.com.br,31963791320,Logistica,MG,PED-2026-0292,2026-12-05,7878.46,Hardware,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0293,2026-12-06,1596.56,Suporte Mensal,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0294,2026-12-07,9391.52,Licenca Anual,Concluido
+00965138000109,Vanguarda Tech ME,compras@vanguardatech.com.br,41995004803,Tecnologia,PR,PED-2026-0295,2026-12-07,4624.75,Consultoria,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0296,2026-12-08,10760.59,Licenca Anual,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0297,2026-12-08,8062.19,Treinamento,Concluido
+11496211000193,Alianca Varejo Ltda,compras@aliancavarejo.com.br,21965228535,Varejo,RJ,PED-2026-0298,2026-12-09,3540.62,Treinamento,Concluido
+95690391000139,Cumbuca Tech ME,compras@cumbucatech.com.br,41953551839,Tecnologia,PR,PED-2026-0299,2026-12-09,15302.37,Consultoria,Concluido
+73863413000112,Concordia Educacao Ltda,compras@concordiaeducacao.com.br,81906789850,Educacao,PE,PED-2026-0300,2026-12-09,8201.69,Hardware,Pendente
