@@ -14,8 +14,10 @@ User = get_user_model()
 URL = "/api/dashboard/summary/"
 
 
-def make_client(user, name, document):
-    return Client.objects.create(user=user, name=name, cnpj_cpf=document)
+def make_client(user, name, document, state="", segment=""):
+    return Client.objects.create(
+        user=user, name=name, cnpj_cpf=document, state=state, segment=segment
+    )
 
 
 def make_order(client, number, amount, status="COMPLETED", when=None, category=""):
@@ -146,8 +148,10 @@ def test_summary_rejects_an_invalid_date():
 
 MONTH_URL = "/api/dashboard/sales-by-month/"
 CATEGORY_URL = "/api/dashboard/sales-by-category/"
+STATE_URL = "/api/dashboard/sales-by-state/"
+SEGMENT_URL = "/api/dashboard/sales-by-segment/"
 TOP_URL = "/api/dashboard/top-clients/"
-GROUPED_URLS = [MONTH_URL, CATEGORY_URL, TOP_URL]
+GROUPED_URLS = [MONTH_URL, CATEGORY_URL, STATE_URL, SEGMENT_URL, TOP_URL]
 
 
 @pytest.mark.parametrize("url", GROUPED_URLS)
@@ -258,17 +262,57 @@ def test_sales_by_category_groups_and_sorts_by_revenue():
     ]
 
 
+@pytest.mark.parametrize(
+    ("url", "key"),
+    [(CATEGORY_URL, "category"), (STATE_URL, "state"), (SEGMENT_URL, "segment")],
+)
 @pytest.mark.django_db
-def test_sales_by_category_labels_orders_without_category():
+def test_grouped_endpoints_send_null_when_the_value_is_missing(url, key):
+    # The front end chooses the words ("Sem categoria"); the API sends no text.
     owner = User.objects.create_user(username="owner", password="x")
     alice = make_client(owner, "Alice", "11111111111")
     make_order(alice, "A-1", "100.00")
 
-    response = api_for(owner).get(CATEGORY_URL)
+    response = api_for(owner).get(url)
+
+    assert response.status_code == 200
+    assert response.json() == [{key: None, "revenue": "100.00", "orders_count": 1}]
+
+
+@pytest.mark.django_db
+def test_sales_by_state_groups_by_the_client_state_and_sorts_by_revenue():
+    owner = User.objects.create_user(username="owner", password="x")
+    sp_one = make_client(owner, "Alice", "11111111111", state="SP")
+    sp_two = make_client(owner, "Bob", "22222222222", state="SP")
+    rj = make_client(owner, "Carol", "33333333333", state="RJ")
+    make_order(sp_one, "A-1", "100.00")
+    make_order(sp_two, "B-1", "50.00")
+    make_order(rj, "C-1", "300.00")
+
+    response = api_for(owner).get(STATE_URL)
 
     assert response.status_code == 200
     assert response.json() == [
-        {"category": "Uncategorized", "revenue": "100.00", "orders_count": 1},
+        {"state": "RJ", "revenue": "300.00", "orders_count": 1},
+        {"state": "SP", "revenue": "150.00", "orders_count": 2},
+    ]
+
+
+@pytest.mark.django_db
+def test_sales_by_segment_groups_by_the_client_segment_and_sorts_by_revenue():
+    owner = User.objects.create_user(username="owner", password="x")
+    retail = make_client(owner, "Alice", "11111111111", segment="Varejo")
+    tech = make_client(owner, "Bob", "22222222222", segment="Tecnologia")
+    make_order(retail, "A-1", "80.00")
+    make_order(retail, "A-2", "40.00")
+    make_order(tech, "B-1", "500.00")
+
+    response = api_for(owner).get(SEGMENT_URL)
+
+    assert response.status_code == 200
+    assert response.json() == [
+        {"segment": "Tecnologia", "revenue": "500.00", "orders_count": 1},
+        {"segment": "Varejo", "revenue": "120.00", "orders_count": 2},
     ]
 
 

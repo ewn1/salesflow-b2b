@@ -11,7 +11,6 @@ from .filters import OrderFilter
 from .models import Order
 
 TWO_PLACES = Decimal("0.01")
-UNCATEGORIZED = "Uncategorized"
 DEFAULT_TOP_CLIENTS = 5
 MAX_TOP_CLIENTS = 50
 
@@ -83,25 +82,51 @@ class SalesByMonthView(DashboardBaseView):
         )
 
 
-class SalesByCategoryView(DashboardBaseView):
+class GroupedSalesView(DashboardBaseView):
+    """Revenue and orders count per value of one field, biggest first.
+
+    Subclasses only say which field to group by and the name of that value
+    in the response. A missing value (blank in the CSV) goes out as null, so
+    the front end chooses the words to show for it.
+    """
+
+    group_field = None
+    label = None
+
     def get(self, request):
         rows = (
             self.filter_queryset(self.get_queryset())
-            .values("product_category")
+            .values(self.group_field)
             .annotate(revenue=Sum("total_amount"), orders_count=Count("pk"))
-            .order_by("-revenue", "product_category")
+            .order_by("-revenue", self.group_field)
         )
 
         return Response(
             [
                 {
-                    "category": row["product_category"] or UNCATEGORIZED,
+                    self.label: row[self.group_field] or None,
                     "revenue": money(row["revenue"]),
                     "orders_count": row["orders_count"],
                 }
                 for row in rows
             ]
         )
+
+
+class SalesByCategoryView(GroupedSalesView):
+    group_field = "product_category"
+    label = "category"
+
+
+class SalesByStateView(GroupedSalesView):
+    # The state belongs to the client, so it is read through the order's client.
+    group_field = "client__state"
+    label = "state"
+
+
+class SalesBySegmentView(GroupedSalesView):
+    group_field = "client__segment"
+    label = "segment"
 
 
 class TopClientsParams(serializers.Serializer):

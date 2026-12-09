@@ -5,6 +5,8 @@ from .dashboard_views import (
     DashboardSummaryView,
     SalesByCategoryView,
     SalesByMonthView,
+    SalesBySegmentView,
+    SalesByStateView,
     TopClientsView,
 )
 from .views import CSVUploadStatusView, CSVUploadView, OrderViewSet
@@ -40,6 +42,16 @@ urlpatterns = [
         "dashboard/sales-by-category/",
         SalesByCategoryView.as_view(),
         name="dashboard-sales-by-category",
+    ),
+    path(
+        "dashboard/sales-by-state/",
+        SalesByStateView.as_view(),
+        name="dashboard-sales-by-state",
+    ),
+    path(
+        "dashboard/sales-by-segment/",
+        SalesBySegmentView.as_view(),
+        name="dashboard-sales-by-segment",
     ),
     path(
         "dashboard/top-clients/",
