@@ -18,6 +18,13 @@ const PAYLOADS: Record<string, unknown> = {
     { category: 'Consultoria', revenue: '1800.00', orders_count: 6 },
     { category: 'Hardware', revenue: '700.50', orders_count: 6 },
   ],
+  '/dashboard/sales-by-state/': [
+    { state: 'SP', revenue: '1500.00', orders_count: 8 },
+    { state: null, revenue: '1000.50', orders_count: 4 },
+  ],
+  '/dashboard/sales-by-segment/': [
+    { segment: 'Varejo', revenue: '2500.50', orders_count: 12 },
+  ],
   '/dashboard/top-clients/': [
     { client_id: 9, name: 'Acme Ltda', revenue: '1200.00', orders_count: 3 },
   ],
@@ -36,7 +43,7 @@ describe('fetchDashboard', () => {
 
   const urls = () => fetchMock.mock.calls.map(([url]) => String(url))
 
-  it('returns the four blocks with money converted to numbers', async () => {
+  it('returns every block with money converted to numbers', async () => {
     answerWith()
 
     const dashboard = await fetchDashboard({})
@@ -53,9 +60,15 @@ describe('fetchDashboard', () => {
         { month: '2026-02', revenue: 1500.5, ordersCount: 7 },
       ],
       categories: [
-        { category: 'Consultoria', revenue: 1800, ordersCount: 6 },
-        { category: 'Hardware', revenue: 700.5, ordersCount: 6 },
+        { name: 'Consultoria', revenue: 1800, ordersCount: 6 },
+        { name: 'Hardware', revenue: 700.5, ordersCount: 6 },
       ],
+      // A blank value stays null here; the screen chooses the words.
+      states: [
+        { name: 'SP', revenue: 1500, ordersCount: 8 },
+        { name: null, revenue: 1000.5, ordersCount: 4 },
+      ],
+      segments: [{ name: 'Varejo', revenue: 2500.5, ordersCount: 12 }],
       clients: [
         { clientId: 9, name: 'Acme Ltda', revenue: 1200, ordersCount: 3 },
       ],
@@ -67,7 +80,7 @@ describe('fetchDashboard', () => {
 
     await fetchDashboard({ from: '2026-01-01', to: '2026-03-31' })
 
-    expect(urls()).toHaveLength(4)
+    expect(urls()).toHaveLength(6)
     for (const url of urls()) {
       expect(url).toContain('order_date_after=2026-01-01')
       expect(url).toContain('order_date_before=2026-03-31')
@@ -84,7 +97,7 @@ describe('fetchDashboard', () => {
     }
   })
 
-  it('asks for the five best clients', async () => {
+  it('asks for the ten best clients', async () => {
     answerWith()
 
     await fetchDashboard({})

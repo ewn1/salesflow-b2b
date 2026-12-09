@@ -25,13 +25,21 @@ describe('DashboardPage', () => {
   type Extra = {
     months?: unknown[]
     categories?: unknown[]
+    states?: unknown[]
+    segments?: unknown[]
     clients?: unknown[]
   }
 
   function answer(
     summary: () => Promise<Response> = () =>
       Promise.resolve(jsonResponse(SUMMARY)),
-    { months = [], categories = [], clients = [] }: Extra = {},
+    {
+      months = [],
+      categories = [],
+      states = [],
+      segments = [],
+      clients = [],
+    }: Extra = {},
   ) {
     fetchMock.mockImplementation((url: string | URL) => {
       const target = String(url)
@@ -41,6 +49,12 @@ describe('DashboardPage', () => {
       }
       if (target.includes('/dashboard/sales-by-category/')) {
         return Promise.resolve(jsonResponse(categories))
+      }
+      if (target.includes('/dashboard/sales-by-state/')) {
+        return Promise.resolve(jsonResponse(states))
+      }
+      if (target.includes('/dashboard/sales-by-segment/')) {
+        return Promise.resolve(jsonResponse(segments))
       }
       if (target.includes('/dashboard/top-clients/')) {
         return Promise.resolve(jsonResponse(clients))
@@ -194,6 +208,44 @@ describe('DashboardPage', () => {
     expect(
       screen.queryByRole('heading', { name: 'Melhores clientes' }),
     ).not.toBeInTheDocument()
+  })
+
+  it('shows the revenue by state and by segment', async () => {
+    answer(undefined, {
+      states: [
+        { state: 'SP', revenue: '900.00', orders_count: 3 },
+        { state: null, revenue: '100.00', orders_count: 1 },
+      ],
+      segments: [{ segment: null, revenue: '700.00', orders_count: 2 }],
+    })
+    await renderSignedIn('/', fetchMock)
+
+    expect(
+      await screen.findByRole('heading', { name: 'Receita por região' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Receita por segmento' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Maior receita: SP, com R\$\s900,00\./),
+    ).toBeInTheDocument()
+    // A blank segment in the CSV gets a name in Portuguese.
+    expect(
+      screen.getByText(
+        /Maior receita: Segmento não informado, com R\$\s700,00\./,
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it('names the orders without a category in Portuguese', async () => {
+    answer(undefined, {
+      categories: [{ category: null, revenue: '50.00', orders_count: 1 }],
+    })
+    await renderSignedIn('/', fetchMock)
+
+    expect(
+      await screen.findByText(/Maior receita: Sem categoria, com R\$\s50,00\./),
+    ).toBeInTheDocument()
   })
 
   describe('period filter', () => {

@@ -17,8 +17,10 @@ export type MonthlySales = {
   ordersCount: number
 }
 
-export type CategorySales = {
-  category: string
+// Category, state or segment: one name and its totals. The name is null when
+// the CSV left it blank; the screen decides how to call that.
+export type GroupSales = {
+  name: string | null
   revenue: number
   ordersCount: number
 }
@@ -33,7 +35,9 @@ export type TopClient = {
 export type Dashboard = {
   summary: Summary
   months: MonthlySales[]
-  categories: CategorySales[]
+  categories: GroupSales[]
+  states: GroupSales[]
+  segments: GroupSales[]
   clients: TopClient[]
 }
 
@@ -46,7 +50,24 @@ type RawSummary = {
 }
 
 type RawMonth = { month: string; revenue: string; orders_count: number }
-type RawCategory = { category: string; revenue: string; orders_count: number }
+
+// The three grouped endpoints only differ in the name of the label key.
+type RawGroup<Key extends string> = Record<Key, string | null> & {
+  revenue: string
+  orders_count: number
+}
+
+function toGroups<Key extends string>(
+  rows: RawGroup<Key>[],
+  key: Key,
+): GroupSales[] {
+  return rows.map((row) => ({
+    name: row[key],
+    revenue: Number(row.revenue),
+    ordersCount: row.orders_count,
+  }))
+}
+
 type RawClient = {
   client_id: number
   name: string
@@ -64,21 +85,23 @@ function queryString(period: Period, extra: Record<string, string> = {}) {
   return text ? `?${text}` : ''
 }
 
-// The four requests go out together. If any fails the whole call fails, so
+// The requests go out together. If any fails the whole call fails, so
 // the screen never shows charts that disagree with each other.
 export async function fetchDashboard(period: Period): Promise<Dashboard> {
-  const [summary, months, categories, clients] = await Promise.all([
-    request<RawSummary>(`/dashboard/summary/${queryString(period)}`),
-    request<RawMonth[]>(`/dashboard/sales-by-month/${queryString(period)}`),
-    request<RawCategory[]>(
-      `/dashboard/sales-by-category/${queryString(period)}`,
-    ),
-    request<RawClient[]>(
-      `/dashboard/top-clients/${queryString(period, {
-        limit: String(TOP_CLIENTS_LIMIT),
-      })}`,
-    ),
-  ])
+  const query = queryString(period)
+  const [summary, months, categories, states, segments, clients] =
+    await Promise.all([
+      request<RawSummary>(`/dashboard/summary/${query}`),
+      request<RawMonth[]>(`/dashboard/sales-by-month/${query}`),
+      request<RawGroup<'category'>[]>(`/dashboard/sales-by-category/${query}`),
+      request<RawGroup<'state'>[]>(`/dashboard/sales-by-state/${query}`),
+      request<RawGroup<'segment'>[]>(`/dashboard/sales-by-segment/${query}`),
+      request<RawClient[]>(
+        `/dashboard/top-clients/${queryString(period, {
+          limit: String(TOP_CLIENTS_LIMIT),
+        })}`,
+      ),
+    ])
 
   // The only place that knows the server format: everything past here is
   // camelCase with real numbers.
@@ -97,11 +120,9 @@ export async function fetchDashboard(period: Period): Promise<Dashboard> {
       })),
       period,
     ),
-    categories: categories.map((row) => ({
-      category: row.category,
-      revenue: Number(row.revenue),
-      ordersCount: row.orders_count,
-    })),
+    categories: toGroups(categories, 'category'),
+    states: toGroups(states, 'state'),
+    segments: toGroups(segments, 'segment'),
     clients: clients.map((row) => ({
       clientId: row.client_id,
       name: row.name,

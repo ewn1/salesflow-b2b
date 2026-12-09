@@ -18,6 +18,8 @@ function dashboardWith(revenue: number): Dashboard {
     },
     months: [],
     categories: [],
+    states: [],
+    segments: [],
     clients: [],
   }
 }

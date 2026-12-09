@@ -1,11 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import type {
-  CategorySales,
-  Period,
-  Summary,
-  TopClient,
-} from '../dashboard/api'
+import type { GroupSales, Period, Summary, TopClient } from '../dashboard/api'
 import { formatCurrency, formatInteger } from '../dashboard/format'
 import MonthlyRevenue from '../dashboard/MonthlyRevenue'
 import PeriodFilter from '../dashboard/PeriodFilter'
@@ -43,11 +38,13 @@ function SummaryCards({ summary, busy }: { summary: Summary; busy: boolean }) {
   )
 }
 
-// What the API calls a category or a client, in the shape the ranking shows.
-function categoryItems(categories: CategorySales[]): RankedItem[] {
-  return categories.map((row) => ({
-    key: row.category,
-    label: row.category,
+// What the API calls a group or a client, in the shape the ranking shows.
+// A blank name is one group of its own, shown with the given words.
+function groupItems(groups: GroupSales[], missing: string): RankedItem[] {
+  return groups.map((row) => ({
+    // Real names are never empty (the API sends null instead), so '' is safe.
+    key: row.name ?? '',
+    label: row.name ?? missing,
     revenue: row.revenue,
     ordersCount: row.ordersCount,
   }))
@@ -123,7 +120,19 @@ export default function DashboardPage() {
             <RankedRevenue
               title="Receita por categoria"
               labelHeader="Categoria"
-              items={categoryItems(data.categories)}
+              items={groupItems(data.categories, 'Sem categoria')}
+              busy={loading}
+            />
+            <RankedRevenue
+              title="Receita por segmento"
+              labelHeader="Segmento"
+              items={groupItems(data.segments, 'Segmento não informado')}
+              busy={loading}
+            />
+            <RankedRevenue
+              title="Receita por região"
+              labelHeader="UF"
+              items={groupItems(data.states, 'UF não informada')}
               busy={loading}
             />
             <RankedRevenue
