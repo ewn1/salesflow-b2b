@@ -54,7 +54,7 @@ type RawClient = {
   orders_count: number
 }
 
-const TOP_CLIENTS_LIMIT = 5
+const TOP_CLIENTS_LIMIT = 10
 
 function queryString(period: Period, extra: Record<string, string> = {}) {
   const params = new URLSearchParams(extra)

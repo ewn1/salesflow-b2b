@@ -92,7 +92,7 @@ describe('fetchDashboard', () => {
     const clientsUrl = urls().find((url) =>
       url.includes('/dashboard/top-clients/'),
     )
-    expect(clientsUrl).toContain('limit=5')
+    expect(clientsUrl).toContain('limit=10')
   })
 
   it('fails as a whole when one endpoint fails', async () => {
